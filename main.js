@@ -21,6 +21,8 @@
 
   let lenis = null;
   const anchors = new Map(); // seções fixadas abrem já com a animação pronta
+  let currentSection = '#topo';
+  let placePill = () => {};
 
   /* ---------- conteúdo editável ---------- */
   function fillSite() {
@@ -58,7 +60,7 @@
     if (open === bar.classList.contains('is-open')) return;
     bar.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Fechar' : 'Menu';
+    toggle.textContent = window.I18N.t(open ? 'Fechar' : 'Menu');
     $('main').inert = open;
     $('.foot').inert = open;
     root.style.overflow = open ? 'hidden' : '';
@@ -92,6 +94,7 @@
       if (a.getAttribute('href') === wanted) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
+    if (currentSection !== current) { currentSection = current; placePill(); }
   }
   const queuePaint = () => { if (!queued) { queued = true; requestAnimationFrame(paintChrome); } };
   addEventListener('scroll', queuePaint, { passive: true });
@@ -181,7 +184,7 @@
     let pointer = null;
     let visible = false;
     let resting = true;
-    const area = el.closest('section');
+    const area = el.closest('section, footer');
     area.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') pointer = { x: e.clientX, y: e.clientY }; });
     area.addEventListener('pointerleave', () => { pointer = null; });
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(el);
@@ -228,6 +231,14 @@
     return api;
   }
 
+  function fitAbout() {
+    const title = $('.about__title');
+    title.style.fontSize = '';
+    if (!matchMedia('(min-width: 900px)').matches) return;
+    const widest = Math.max(...$$('.about__line', title).map((l) => l.scrollWidth));
+    if (widest > title.clientWidth) title.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(title).fontSize) * title.clientWidth / widest)}px`;
+  }
+
   const mastheadHeight = () => innerHeight * (innerWidth < innerHeight ? 0.2 : 0.34);
   const contactHeight = () => Math.max(140, innerHeight * (innerWidth < 900 ? 0.3 : 0.34));
 
@@ -235,17 +246,18 @@
      Abertura
   ------------------------------------------------------------------ */
   function intro(masthead, split) {
-    gsap.timeline({ defaults: { ease: 'expo.out' } })
-      .fromTo('.curtain', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.75, ease: 'expo.inOut' }, 0.1)
-      .from('.masthead .elastic__line > span', { yPercent: 108, duration: 0.9, stagger: 0.035 }, 0.45)
-      .fromTo('.portrait', { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.14 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.15, clearProps: 'clipPath', transformOrigin: '50% 100%' }, 0.6)
-      .from('.hero__headline .split-line, .hero__headline.is-whole', { yPercent: 110, duration: 0.9, stagger: 0.09 }, 0.75)
-      .from('.hero__aside > p', { y: 18, autoAlpha: 0, duration: 0.7, stagger: 0.12 }, 1.05)
-      .from('.hero__actions > *', { y: 22, autoAlpha: 0, duration: 0.7, stagger: 0.08, clearProps: 'opacity,visibility' }, 1.15)
-      .from('.hero__scroll, .hero__hint', { autoAlpha: 0, duration: 0.6 }, 1.4)
-      .set('.curtain', { display: 'none' }, 0.9)
-      .add(() => masthead.wave(), 1.35)
-      .add(() => split?.revert(), 2.1);
+    const timeline = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    const start = window.Intro?.play(timeline) || 0; // 0 quando a abertura não aparece
+    const at = (t) => start + t;
+    timeline
+      .from('.masthead .elastic__line > span', { yPercent: 108, duration: 0.9, stagger: 0.035 }, at(0.35))
+      .fromTo('.portrait', { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.14 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.15, clearProps: 'clipPath', transformOrigin: '50% 100%' }, at(0.5))
+      .from('.hero__headline .split-line, .hero__headline.is-whole', { yPercent: 110, duration: 0.9, stagger: 0.09 }, at(0.65))
+      .from('.hero__aside > p', { y: 18, autoAlpha: 0, duration: 0.7, stagger: 0.12 }, at(0.95))
+      .from('.hero__actions > *', { y: 22, autoAlpha: 0, duration: 0.7, stagger: 0.08, clearProps: 'opacity,visibility' }, at(1.05))
+      .from('.hero__scroll, .hero__hint', { autoAlpha: 0, duration: 0.6 }, at(1.3))
+      .add(() => masthead.wave(), at(1.25))
+      .add(() => split?.revert(), at(2));
   }
 
   /* ------------------------------------------------------------------
@@ -500,10 +512,15 @@
      Início: espera a fonte para medir o texto corretamente
   ------------------------------------------------------------------ */
   fillSite();
+  window.UI.hoverButtons();
+  window.UI.rollText('.bar__nav a, .link');
+  window.UI.spotlight('.mz__card, .timeline li, .process__list li');
+  window.UI.languages($('.lang'), () => currentSection);
+  placePill = window.UI.slideTabs($('.bar__nav'));
   window.Portrait?.init($('.portrait'), { animate });
 
   const fontsReady = Promise.race([
-    Promise.all([document.fonts.load('800 100px Anybody'), document.fonts.load('400 16px "Hanken Grotesk"')]).then(() => document.fonts.ready),
+    Promise.all([document.fonts.load('800 100px Anybody'), document.fonts.load('400 16px "Hanken Grotesk"'), document.fonts.load('italic 400 24px "Instrument Serif"')]).then(() => document.fonts.ready),
     new Promise((resolve) => setTimeout(resolve, 1800)),
   ]).catch(() => {});
 
@@ -523,6 +540,8 @@
 
     const masthead = elasticType($('.masthead__type'), mastheadHeight);
     const contact = elasticType($('.contact__title'), contactHeight);
+    const signature = elasticType($('.foot__name'), () => innerHeight * 0.3);
+    fitAbout();
 
     if (animate) {
       const headline = $('.hero__headline');
@@ -532,6 +551,7 @@
       intro(masthead, split);
       scenes();
       revealLines();
+      window.FX?.init(gsap.matchMedia());
       // a ordem de criação define o cálculo das seções fixadas
       ScrollTrigger.sort();
       document.fonts.ready.then(() => ScrollTrigger.refresh());
@@ -547,12 +567,21 @@
         lastWidth = innerWidth;
         masthead.fit();
         contact.fit();
+        signature.fit();
+        fitAbout();
         if (animate) ScrollTrigger.refresh();
       }, 160);
     });
 
-    if (location.hash && $(location.hash)) {
-      requestAnimationFrame(() => $(location.hash).scrollIntoView());
+    // depois de trocar de idioma, volta para a seção em que a pessoa estava
+    let switched = '';
+    try { switched = sessionStorage.getItem('lang-switch') || ''; sessionStorage.removeItem('lang-switch'); } catch { /* sem armazenamento */ }
+    const target = switched || location.hash;
+    if (target && target !== '#topo' && $(target)) {
+      setTimeout(() => {
+        const y = anchors.get(target)?.() ?? $(target).getBoundingClientRect().top + scrollY;
+        if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
+      }, 250);
     }
     paintChrome();
   });

@@ -149,7 +149,7 @@ window.Portrait = (() => {
       if (e.pointerType !== 'mouse') return;
       const point = locate(e);
       const inside = hit(point.x, point.y);
-      button.dataset.cursor = inside ? 'revelar' : '';
+      button.dataset.cursor = inside ? window.I18N.t('revelar') : '';
       set(inside, point);
     });
     button.addEventListener('pointerleave', (e) => {

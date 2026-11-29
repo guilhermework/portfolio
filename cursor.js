@@ -26,7 +26,7 @@ window.Cursor = (() => {
       const text = area?.dataset.cursor || '';
       if (text) label.textContent = text;
       cursor.classList.toggle('is-label', !!text);
-      cursor.classList.toggle('is-link', !text && !!target.closest('a, button:not(.portrait)'));
+      cursor.classList.toggle('is-link', !text && !target.closest('.bar__nav, .lang, .btn') && !!target.closest('a, button:not(.portrait)'));
     }
 
     addEventListener('pointermove', (e) => {
