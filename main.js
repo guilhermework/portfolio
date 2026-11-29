@@ -87,7 +87,9 @@
       if (section.getBoundingClientRect().top <= innerHeight / 2) current = a.getAttribute('href');
     });
     $$('.rail a, .bar__nav a').forEach((a) => {
-      if (a.getAttribute('href') === current) a.setAttribute('aria-current', 'true');
+      // a Mentiliza não tem item próprio no menu do topo: ela conta como "Projetos"
+      const wanted = current === '#mentiliza' && a.closest('.bar__nav') ? '#projetos' : current;
+      if (a.getAttribute('href') === wanted) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
   }
@@ -345,6 +347,15 @@
       gsap.from($$('.piece__meta > div', piece), { x: 40, autoAlpha: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: $('.piece__meta', piece), start: 'top 90%', once: true } });
     });
     gsap.from('.rows li', { xPercent: -4, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '.rows', start: 'top 84%', once: true } });
+
+    /* mentiliza: a esfera abre até ocupar a largura; cada tela recua quando a próxima a cobre */
+    gsap.fromTo('.mz__hero img', { clipPath: 'inset(12% 22% 12% 22%)', scale: 1.08 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, ease: 'none', scrollTrigger: scrub('.mz__hero', 'top 90%', 'center 55%') });
+    mm.add('(min-width: 900px) and (min-height: 600px)', () => {
+      const cards = $$('.mz__card');
+      cards.slice(0, -1).forEach((card, i) => {
+        gsap.to(card, { scale: 0.94 + i * 0.012, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } });
+      });
+    });
 
     /* prospect: a estrela se monta em fatias */
     const shards = buildShards($('.star'), 11);

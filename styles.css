@@ -451,10 +451,44 @@ p { text-wrap: pretty; }
 .slab { border-radius: 4% 22%; padding-left: 2.25rem; }
 .slab::after { border-radius: inherit; }
 
-.marquee, .work, .prospect, .stack, .path, .contact, .foot { border-top-right-radius: var(--corner-section); }
+.marquee, .work, .mz, .prospect, .stack, .path, .contact, .foot { border-top-right-radius: var(--corner-section); }
 /* seção clara depois de uma escura sobe por cima dela, para a curva aparecer */
 .work, .stack, .contact { position: relative; margin-top: calc(-1 * var(--corner-section)); }
 .marquee { padding-right: 0; }
+
+/* ---------- mentiliza: o vermelho é da interface dela ---------- */
+.mz { --bg: #050608; --accent: #ff6878; padding-top: var(--section); padding-bottom: var(--section); }
+.mz__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; padding-inline: var(--pad); }
+.mz__head h2 { font-size: clamp(3.8rem, 16vw, 17rem); line-height: 0.84; }
+.mz__head p { max-width: 30ch; font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 1.4; }
+.mz__hero { margin: clamp(3rem, 7vw, 6rem) var(--pad) 0; }
+.mz__hero img { width: 100%; height: auto; border: 1px solid rgb(255 104 120 / 0.3); border-radius: var(--corner-min) var(--corner-img); }
+.mz__hero figcaption { margin-top: 0.9rem; color: var(--muted); font-size: 0.98rem; }
+.mz__cards { padding: var(--section) var(--pad) 0; display: grid; gap: clamp(2rem, 5vw, 4rem); }
+.mz__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; padding: clamp(1.5rem, 3vw, 2.75rem); background: #12090d; border: 1px solid rgb(255 104 120 / 0.28); border-radius: var(--corner-min) var(--corner-img); }
+.mz__card h3 { margin-bottom: 1rem; color: var(--accent); }
+.mz__card p { max-width: 34ch; }
+.mz__screen { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--corner-min) calc(var(--corner-img) * 0.7); }
+.mz__screen img { width: 100%; height: 100%; object-fit: cover; }
+.mz__end { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); padding: var(--section) var(--pad) 0; align-items: start; }
+.mz__end > p:first-child { font-family: var(--display); font-weight: 650; font-size: clamp(1.4rem, 2.4vw, 2.3rem); line-height: 1.2; }
+.mz__end .piece__meta { margin-top: 0; }
+.mz__links { grid-column: 2; }
+.mz__note { grid-column: 1 / -1; color: var(--muted); font-size: 0.92rem; }
+/* no computador as telas se empilham enquanto a página rola */
+@media (min-width: 900px) and (min-height: 600px) {
+  .mz__card { position: sticky; top: calc(var(--bar) + 1rem); }
+  .mz__card:nth-child(2) { top: calc(var(--bar) + 2rem); }
+  .mz__card:nth-child(3) { top: calc(var(--bar) + 3rem); }
+  .mz__card:nth-child(4) { top: calc(var(--bar) + 4rem); }
+  .mz__screen { width: min(100%, calc((100svh - var(--bar) - 12rem) * 1.6)); justify-self: end; }
+}
+/* a Prospect sobe sobre a seção escura, com um fio para a curva aparecer */
+.mz + .prospect { position: relative; margin-top: calc(-1 * var(--corner-section)); border-top: 1px solid rgb(245 244 247 / 0.22); }
+@media (max-width: 899px) {
+  .mz__card, .mz__end { grid-template-columns: minmax(0, 1fr); }
+  .mz__links { grid-column: 1; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   /* "none" e não uma duração mínima: uma transição, mesmo curtíssima, atrasa a medição da fonte */
