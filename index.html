@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 
   <script>
     // "motion" liga os estados iniciais das animações. Sem ele a página fica estática e completa.
@@ -153,7 +153,7 @@
     <section class="work" id="projetos" data-theme="light">
       <header class="work__head">
         <h2>Trabalhos</h2>
-        <p data-lines>Quatro projetos de 2026, mostrados com telas reais de cada um.</p>
+        <p data-lines>Quatro projetos de 2026, com as telas de cada um.</p>
       </header>
 
       <article class="piece piece--full">
@@ -173,20 +173,19 @@
       </article>
 
       <article class="piece piece--right">
-        <a class="piece__media" href="https://guilhermework.github.io/sistemaMV/" target="_blank" rel="noopener" data-cursor="abrir" aria-label="Ver a vitrine da MV Multimarcas">
-          <span class="piece__zoom"><img src="assets/mv.webp" srcset="assets/mv-sm.webp 800w, assets/mv.webp 1440w" sizes="(max-width: 899px) 92vw, 62vw" width="1440" height="900" loading="lazy" alt="Página inicial da loja MV Multimarcas"></span>
-        </a>
-        <h3 class="piece__title">MV<br>Multimarcas</h3>
+        <div class="piece__media">
+          <span class="piece__zoom"><img src="assets/loja.webp" srcset="assets/loja-sm.webp 800w, assets/loja.webp 1440w" sizes="(max-width: 899px) 92vw, 62vw" width="1440" height="900" loading="lazy" alt="Página inicial de uma loja virtual de moda urbana"></span>
+        </div>
+        <h3 class="piece__title">Loja de<br>Moda Urbana</h3>
         <div class="piece__info">
-          <p class="piece__desc" data-lines>Loja virtual com catálogo, carrinho, pedidos, integração com PayPal, área do cliente e painel administrativo.</p>
+          <p class="piece__desc" data-lines>Loja virtual com catálogo, carrinho, pedidos, integração com PayPal, área do cliente e painel administrativo. É um projeto demonstrativo.</p>
           <dl class="piece__meta">
-            <div><dt>Categoria</dt><dd>Loja virtual</dd></div>
+            <div><dt>Categoria</dt><dd>Loja virtual (demonstração)</dd></div>
             <div><dt>Ano</dt><dd>2026</dd></div>
             <div><dt>Tecnologias</dt><dd>React, TypeScript, Tailwind CSS, FastAPI, MongoDB</dd></div>
           </dl>
-          <p class="piece__links"><a class="link" href="https://guilhermework.github.io/sistemaMV/" target="_blank" rel="noopener">Ver a vitrine</a><a class="link" href="https://github.com/guilhermework/sistemaMV" target="_blank" rel="noopener">Ver código</a></p>
         </div>
-        <figure class="piece__detail" data-speed="-130" aria-hidden="true"><img src="assets/mv-2.webp" width="900" height="562" loading="lazy" alt=""></figure>
+        <figure class="piece__detail" data-speed="-130" aria-hidden="true"><img src="assets/loja-2.webp" width="900" height="562" loading="lazy" alt=""></figure>
       </article>
 
       <article class="piece piece--left">
@@ -281,10 +280,10 @@
                 <li><button type="button" data-use="HTML: no site da EVO e no Hospital São Lucas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/html5.svg)"></i>HTML</button></li>
                 <li><button type="button" data-use="CSS: no site da EVO, no Hospital São Lucas e neste portfólio."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/css3.svg)"></i>CSS</button></li>
                 <li><button type="button" data-use="JavaScript: na EVO, no Hospital São Lucas e neste portfólio."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/javascript.svg)"></i>JavaScript</button></li>
-                <li><button type="button" data-use="TypeScript: no TokArena, na MV Multimarcas, na Prospect e na API de Fórmula 1."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/typescript.svg)"></i>TypeScript</button></li>
-                <li><button type="button" data-use="React: no TokArena, na MV Multimarcas e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/react.svg)"></i>React</button></li>
-                <li><button type="button" data-use="Vite: no TokArena, na MV Multimarcas e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/vite.svg)"></i>Vite</button></li>
-                <li><button type="button" data-use="Tailwind CSS: na MV Multimarcas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/tailwindcss.svg)"></i>Tailwind CSS</button></li>
+                <li><button type="button" data-use="TypeScript: no TokArena, na loja de moda urbana, na Prospect e na API de Fórmula 1."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/typescript.svg)"></i>TypeScript</button></li>
+                <li><button type="button" data-use="React: no TokArena, na loja de moda urbana e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/react.svg)"></i>React</button></li>
+                <li><button type="button" data-use="Vite: no TokArena, na loja de moda urbana e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/vite.svg)"></i>Vite</button></li>
+                <li><button type="button" data-use="Tailwind CSS: na loja de moda urbana."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/tailwindcss.svg)"></i>Tailwind CSS</button></li>
                 <li><button type="button" data-use="Three.js: no TokArena e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/threedotjs.svg)"></i>Three.js</button></li>
                 <li><button type="button" data-use="GSAP: na EVO, na Prospect e neste portfólio."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/greensock.svg)"></i>GSAP</button></li>
               </ul>
@@ -297,8 +296,8 @@
                 <li><button type="button" data-use="Node.js: no Hospital São Lucas, na API de Fórmula 1 e nos utilitários de terminal."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/nodedotjs.svg)"></i>Node.js</button></li>
                 <li><button type="button" data-use="Express: no Hospital São Lucas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/express.svg)"></i>Express</button></li>
                 <li><button type="button" data-use="Fastify: na API de Fórmula 1."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fastify.svg)"></i>Fastify</button></li>
-                <li><button type="button" data-use="Python: no back-end da MV Multimarcas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg)"></i>Python</button></li>
-                <li><button type="button" data-use="FastAPI: na MV Multimarcas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fastapi.svg)"></i>FastAPI</button></li>
+                <li><button type="button" data-use="Python: no back-end da loja de moda urbana."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg)"></i>Python</button></li>
+                <li><button type="button" data-use="FastAPI: na loja de moda urbana."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fastapi.svg)"></i>FastAPI</button></li>
               </ul>
               <p class="layer__use" aria-live="polite">Escolha uma tecnologia para ver onde usei.</p>
             </article>
@@ -306,7 +305,7 @@
               <h3>Dados e publicação</h3>
               <p>Onde as informações ficam guardadas e como o projeto chega até a internet.</p>
               <ul class="tags">
-                <li><button type="button" data-use="MongoDB: na MV Multimarcas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mongodb.svg)"></i>MongoDB</button></li>
+                <li><button type="button" data-use="MongoDB: na loja de moda urbana."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mongodb.svg)"></i>MongoDB</button></li>
                 <li><button type="button" data-use="Git: no versionamento dos meus projetos."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/git.svg)"></i>Git</button></li>
                 <li><button type="button" data-use="GitHub: onde o código fica, e onde este portfólio é publicado."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg)"></i>GitHub</button></li>
                 <li><button type="button" data-use="Vercel: na EVO e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/vercel.svg)"></i>Vercel</button></li>
@@ -339,7 +338,7 @@
           <li data-year="2025"><time datetime="2025-11">Novembro e dezembro de 2025</time><h3>Sites de estudo</h3><p>Páginas em HTML, CSS e JavaScript, e um projeto feito em colaboração.</p></li>
           <li data-year="2026"><time datetime="2026-03">Março de 2026</time><h3>Bootcamp na DIO</h3><p>Inteligência artificial generativa, copilotos de código e os primeiros passos em Node.js.</p></li>
           <li data-year="2026"><time datetime="2026-04">Abril de 2026</time><h3>Node.js e TypeScript</h3><p>API de Fórmula 1, carrinho de compras, simulador de corridas e utilitários de e-commerce.</p></li>
-          <li data-year="2026"><time datetime="2026-09">Setembro e outubro de 2026</time><h3>Sistemas web</h3><p>A MV Multimarcas, com React, FastAPI e MongoDB, e um cadastro de alunos ligado a uma API.</p></li>
+          <li data-year="2026"><time datetime="2026-09">Setembro e outubro de 2026</time><h3>Sistemas web</h3><p>Uma loja virtual com React, FastAPI e MongoDB, e um cadastro de alunos ligado a uma API.</p></li>
           <li data-year="2026"><time datetime="2026-11">Novembro de 2026</time><h3>Quatro projetos em um mês</h3><p>Hospital São Lucas, TokArena, o site da EVO e o site da Prospect.</p></li>
         </ol>
       </div>
