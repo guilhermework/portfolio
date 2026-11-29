@@ -23,12 +23,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=15">
 
   <script>
     // "motion" liga os estados iniciais das animações. Sem ele a página fica estática e completa.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
     document.documentElement.classList.add('js');
+    // atualizar a página recomeça do topo; um link direto para uma seção continua valendo
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    try {
+      var nav = performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) {}
     // ao trocar de idioma a abertura não se repete
     try { if (sessionStorage.getItem('lang-switch')) document.documentElement.classList.add('no-hello'); } catch (e) {}
   </script>
@@ -36,13 +42,13 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script defer src="i18n.js?v=2"></script>
-  <script defer src="ui.js?v=4"></script>
+  <script defer src="i18n.js?v=3"></script>
+  <script defer src="ui.js?v=6"></script>
   <script defer src="portrait.js?v=3"></script>
   <script defer src="intro.js?v=3"></script>
   <script defer src="fx.js?v=1"></script>
   <script defer src="cursor.js?v=4"></script>
-  <script defer src="main.js?v=7"></script>
+  <script defer src="main.js?v=9"></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -435,36 +441,36 @@
         </div>
         <div class="certs__rows">
           <ul class="certs__row">
-            <li><a href="https://hermes.dio.me/certificates/XMK5XAEH.pdf" target="_blank" rel="noopener">API da Fórmula 1 com Node.js e Fastify</a></li>
-            <li>Introdução ao desenvolvimento de API</li>
-            <li><a href="https://hermes.dio.me/certificates/7VR7JOUE.pdf" target="_blank" rel="noopener">TypeScript para devs Node.js</a></li>
-            <li>Debugging com Node.js</li>
-            <li>TypeScript em projetos Node.js</li>
-            <li>TypeScript e Supersets</li>
-            <li>Variáveis de ambiente com NPM</li>
-            <li>NPM Scripts em Node.js</li>
-            <li>Gerenciando pacotes com Node</li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/XMK5XAEH.pdf" target="_blank" rel="noopener" data-full="assets/cert/XMK5XAEH.webp" data-title="Criando uma Minimal API da Fórmula 1 com Node.js e Fastify" data-date="30/04/2026" data-cursor="ver"><img src="assets/cert/XMK5XAEH-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Criando uma Minimal API da Fórmula 1 com Node.js e Fastify"><span><strong>Criando uma Minimal API da Fórmula 1 com Node.js e Fastify</strong><time>30/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/LILUYM8H.pdf" target="_blank" rel="noopener" data-full="assets/cert/LILUYM8H.webp" data-title="Introdução ao desenvolvimento de API" data-date="28/04/2026" data-cursor="ver"><img src="assets/cert/LILUYM8H-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Introdução ao desenvolvimento de API"><span><strong>Introdução ao desenvolvimento de API</strong><time>28/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/7VR7JOUE.pdf" target="_blank" rel="noopener" data-full="assets/cert/7VR7JOUE.webp" data-title="Typescript para Devs Node.js" data-date="28/04/2026" data-cursor="ver"><img src="assets/cert/7VR7JOUE-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Typescript para Devs Node.js"><span><strong>Typescript para Devs Node.js</strong><time>28/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/VV44LIB4.pdf" target="_blank" rel="noopener" data-full="assets/cert/VV44LIB4.webp" data-title="Debugging com Node.js" data-date="28/04/2026" data-cursor="ver"><img src="assets/cert/VV44LIB4-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Debugging com Node.js"><span><strong>Debugging com Node.js</strong><time>28/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/NT2CMJA5.pdf" target="_blank" rel="noopener" data-full="assets/cert/NT2CMJA5.webp" data-title="Como configurar TypeScript em Projetos Node.js" data-date="28/04/2026" data-cursor="ver"><img src="assets/cert/NT2CMJA5-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Como configurar TypeScript em Projetos Node.js"><span><strong>Como configurar TypeScript em Projetos Node.js</strong><time>28/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/KL2ZBVOR.pdf" target="_blank" rel="noopener" data-full="assets/cert/KL2ZBVOR.webp" data-title="Introdução a TypeScript e Supersets" data-date="28/04/2026" data-cursor="ver"><img src="assets/cert/KL2ZBVOR-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Introdução a TypeScript e Supersets"><span><strong>Introdução a TypeScript e Supersets</strong><time>28/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/U2GPCYHS.pdf" target="_blank" rel="noopener" data-full="assets/cert/U2GPCYHS.webp" data-title="Gerenciando Variáveis de Ambientes com NPM" data-date="28/04/2026" data-cursor="ver"><img src="assets/cert/U2GPCYHS-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Gerenciando Variáveis de Ambientes com NPM"><span><strong>Gerenciando Variáveis de Ambientes com NPM</strong><time>28/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/3WTSEGDV.pdf" target="_blank" rel="noopener" data-full="assets/cert/3WTSEGDV.webp" data-title="NPM Scripts em Node.js" data-date="28/04/2026" data-cursor="ver"><img src="assets/cert/3WTSEGDV-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: NPM Scripts em Node.js"><span><strong>NPM Scripts em Node.js</strong><time>28/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/AEMAB0T4.pdf" target="_blank" rel="noopener" data-full="assets/cert/AEMAB0T4.webp" data-title="Gerenciando Pacotes com Node" data-date="24/04/2026" data-cursor="ver"><img src="assets/cert/AEMAB0T4-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Gerenciando Pacotes com Node"><span><strong>Gerenciando Pacotes com Node</strong><time>24/04/2026</time></span></a></li>
           </ul>
           <ul class="certs__row">
-            <li><a href="https://hermes.dio.me/certificates/IBEREGDE.pdf" target="_blank" rel="noopener">Carrinho de compras da Shopee com Node.js</a></li>
-            <li>Node Modules</li>
-            <li>Modularização com CommonJS</li>
-            <li>Modularização com ECMAScript Modules</li>
-            <li>Fundamentos Node.js</li>
-            <li>Inicializando projetos Node.js</li>
-            <li>Ambiente de desenvolvimento Node.js</li>
-            <li>Simulador de corridas do Mario Kart</li>
-            <li>Introdução ao Node.js</li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/MXHW4XAH.pdf" target="_blank" rel="noopener" data-full="assets/cert/MXHW4XAH.webp" data-title="Node Modules" data-date="24/04/2026" data-cursor="ver"><img src="assets/cert/MXHW4XAH-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Node Modules"><span><strong>Node Modules</strong><time>24/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/QBYIFOJK.pdf" target="_blank" rel="noopener" data-full="assets/cert/QBYIFOJK.webp" data-title="Modularização de Projetos Node.js com CommonJS" data-date="24/04/2026" data-cursor="ver"><img src="assets/cert/QBYIFOJK-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Modularização de Projetos Node.js com CommonJS"><span><strong>Modularização de Projetos Node.js com CommonJS</strong><time>24/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/JEPAVJIN.pdf" target="_blank" rel="noopener" data-full="assets/cert/JEPAVJIN.webp" data-title="Modularização com EcmaScript Modules" data-date="24/04/2026" data-cursor="ver"><img src="assets/cert/JEPAVJIN-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Modularização com EcmaScript Modules"><span><strong>Modularização com EcmaScript Modules</strong><time>24/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/XIDP6JIW.pdf" target="_blank" rel="noopener" data-full="assets/cert/XIDP6JIW.webp" data-title="Fundamentos Node.js" data-date="24/04/2026" data-cursor="ver"><img src="assets/cert/XIDP6JIW-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Fundamentos Node.js"><span><strong>Fundamentos Node.js</strong><time>24/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/SZSPQSPO.pdf" target="_blank" rel="noopener" data-full="assets/cert/SZSPQSPO.webp" data-title="Inicializando Projetos Node.js" data-date="24/04/2026" data-cursor="ver"><img src="assets/cert/SZSPQSPO-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Inicializando Projetos Node.js"><span><strong>Inicializando Projetos Node.js</strong><time>24/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/XULLPC6K.pdf" target="_blank" rel="noopener" data-full="assets/cert/XULLPC6K.webp" data-title="Instalando Ambiente de Desenvolvimento Node.js" data-date="24/04/2026" data-cursor="ver"><img src="assets/cert/XULLPC6K-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Instalando Ambiente de Desenvolvimento Node.js"><span><strong>Instalando Ambiente de Desenvolvimento Node.js</strong><time>24/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/IBEREGDE.pdf" target="_blank" rel="noopener" data-full="assets/cert/IBEREGDE.webp" data-title="Carrinho de Compras da Shopee com Node.js" data-date="17/04/2026" data-cursor="ver"><img src="assets/cert/IBEREGDE-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Carrinho de Compras da Shopee com Node.js"><span><strong>Carrinho de Compras da Shopee com Node.js</strong><time>17/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/ZFNFDRXJ.pdf" target="_blank" rel="noopener" data-full="assets/cert/ZFNFDRXJ.webp" data-title="Simulador de Corridas do Mario Kart com Node.js" data-date="09/04/2026" data-cursor="ver"><img src="assets/cert/ZFNFDRXJ-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Simulador de Corridas do Mario Kart com Node.js"><span><strong>Simulador de Corridas do Mario Kart com Node.js</strong><time>09/04/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/V8JVGHM5.pdf" target="_blank" rel="noopener" data-full="assets/cert/V8JVGHM5.webp" data-title="Princípios de Desenvolvimento Com Inteligência Artificial" data-date="06/04/2026" data-cursor="ver"><img src="assets/cert/V8JVGHM5-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Princípios de Desenvolvimento Com Inteligência Artificial"><span><strong>Princípios de Desenvolvimento Com Inteligência Artificial</strong><time>06/04/2026</time></span></a></li>
           </ul>
           <ul class="certs__row">
-            <li>Desenvolvimento com inteligência artificial</li>
-            <li>Bem-vindo ao mundo do Node.js</li>
-            <li>IA como copiloto para novas features</li>
-            <li>Copilotos de desenvolvimento de software</li>
-            <li>O que são IAs generativas</li>
-            <li>Impacto da IA no mundo atual</li>
-            <li>Machine Learning, LLMs e agentes</li>
-            <li>Jornada para o Futuro</li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/CUQOBKKF.pdf" target="_blank" rel="noopener" data-full="assets/cert/CUQOBKKF.webp" data-title="Introdução ao Node.js" data-date="27/03/2026" data-cursor="ver"><img src="assets/cert/CUQOBKKF-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Introdução ao Node.js"><span><strong>Introdução ao Node.js</strong><time>27/03/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/CJSS30KG.pdf" target="_blank" rel="noopener" data-full="assets/cert/CJSS30KG.webp" data-title="Bem-Vindo ao Mundo do Node.js" data-date="27/03/2026" data-cursor="ver"><img src="assets/cert/CJSS30KG-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Bem-Vindo ao Mundo do Node.js"><span><strong>Bem-Vindo ao Mundo do Node.js</strong><time>27/03/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/XWONYFA5.pdf" target="_blank" rel="noopener" data-full="assets/cert/XWONYFA5.webp" data-title="Usando IA Como Copiloto para Criar Novas Features no Seu Projeto" data-date="26/03/2026" data-cursor="ver"><img src="assets/cert/XWONYFA5-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Usando IA Como Copiloto para Criar Novas Features no Seu Projeto"><span><strong>Usando IA Como Copiloto para Criar Novas Features no Seu Projeto</strong><time>26/03/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/HEAMDJCD.pdf" target="_blank" rel="noopener" data-full="assets/cert/HEAMDJCD.webp" data-title="Utilizando Copilotos de Desenvolvimento de Software" data-date="17/03/2026" data-cursor="ver"><img src="assets/cert/HEAMDJCD-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Utilizando Copilotos de Desenvolvimento de Software"><span><strong>Utilizando Copilotos de Desenvolvimento de Software</strong><time>17/03/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/M7RKER63.pdf" target="_blank" rel="noopener" data-full="assets/cert/M7RKER63.webp" data-title="O que são IAs Generativas" data-date="17/03/2026" data-cursor="ver"><img src="assets/cert/M7RKER63-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: O que são IAs Generativas"><span><strong>O que são IAs Generativas</strong><time>17/03/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/QQRO1XYX.pdf" target="_blank" rel="noopener" data-full="assets/cert/QQRO1XYX.webp" data-title="Aplicações e Impacto da IA no Mundo Atual" data-date="05/03/2026" data-cursor="ver"><img src="assets/cert/QQRO1XYX-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Aplicações e Impacto da IA no Mundo Atual"><span><strong>Aplicações e Impacto da IA no Mundo Atual</strong><time>05/03/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/YEP3SP8V.pdf" target="_blank" rel="noopener" data-full="assets/cert/YEP3SP8V.webp" data-title="A Era da IA: Machine Learning, LLMs, IA Generativa e Agentes" data-date="03/03/2026" data-cursor="ver"><img src="assets/cert/YEP3SP8V-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: A Era da IA: Machine Learning, LLMs, IA Generativa e Agentes"><span><strong>A Era da IA: Machine Learning, LLMs, IA Generativa e Agentes</strong><time>03/03/2026</time></span></a></li>
+            <li><a class="cert" href="https://hermes.dio.me/certificates/NKBFF7TP.pdf" target="_blank" rel="noopener" data-full="assets/cert/NKBFF7TP.webp" data-title="Bem vindo a Experiência do seu Bootcamp Jornada para o Futuro" data-date="03/03/2026" data-cursor="ver"><img src="assets/cert/NKBFF7TP-sm.webp" width="560" height="396" loading="lazy" alt="Certificado: Bem vindo a Experiência do seu Bootcamp Jornada para o Futuro"><span><strong>Bem vindo a Experiência do seu Bootcamp Jornada para o Futuro</strong><time>03/03/2026</time></span></a></li>
           </ul>
         </div>
       </div>
@@ -489,6 +495,19 @@
       </ul>
     </section>
   </main>
+
+  <dialog class="viewer" aria-labelledby="viewer-title" tabindex="-1" data-lenis-prevent>
+    <figure>
+      <img alt="" width="1400" height="991">
+      <figcaption><strong id="viewer-title"></strong><span><time></time><span class="viewer__count"></span></span></figcaption>
+    </figure>
+    <div class="viewer__bar">
+      <button type="button" data-step="-1">Anterior</button>
+      <button type="button" data-step="1">Próximo</button>
+      <a href="#" target="_blank" rel="noopener">Abrir PDF</a>
+      <button type="button" data-close>Fechar</button>
+    </div>
+  </dialog>
 
   <footer class="foot" data-theme="dark">
     <span class="elastic foot__name" aria-hidden="true"><span class="elastic__line">GUILHERME DUARTE</span></span>

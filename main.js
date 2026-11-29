@@ -443,22 +443,30 @@
 
     /* certificados */
     const certs = $('.certs');
-    certs.classList.add('is-scrolling');
-    const moves = $$('.certs__row').map((row, i) => {
-      const travel = () => Math.max(0, Math.min(row.scrollWidth - innerWidth, innerWidth * 1.15));
-      return gsap.fromTo(row, { x: () => (i % 2 ? -travel() : 0) }, {
-        x: () => (i % 2 ? 0 : -travel()), ease: 'none',
-        scrollTrigger: { trigger: '.certs__rows', start: 'top bottom', end: 'bottom top', scrub: 0.5, invalidateOnRefresh: true },
+    mm.add('(min-width: 900px) and (hover: hover)', () => {
+      certs.classList.add('is-scrolling');
+      const moves = $$('.certs__row').map((row, i) => {
+        const travel = () => Math.max(0, row.scrollWidth - innerWidth);
+        return gsap.fromTo(row, { x: () => (i % 2 ? -travel() : 0) }, {
+          x: () => (i % 2 ? 0 : -travel()), ease: 'none',
+          scrollTrigger: { trigger: '.certs__rows', start: 'top 90%', end: 'bottom 20%', scrub: 0.5, invalidateOnRefresh: true },
+        });
       });
+      // um certificado focado pelo teclado precisa estar dentro da tela
+      const onFocus = (e) => {
+        if (!certs.classList.contains('is-scrolling') || !e.target.matches('.cert:focus-visible')) return;
+        moves.forEach((t) => { t.scrollTrigger.kill(); t.kill(); });
+        certs.classList.remove('is-scrolling');
+        gsap.set('.certs__row', { clearProps: 'transform' });
+        ScrollTrigger.refresh();
+        e.target.scrollIntoView({ block: 'center' });
+      };
+      certs.addEventListener('focusin', onFocus);
+      return () => { certs.removeEventListener('focusin', onFocus); certs.classList.remove('is-scrolling'); };
     });
-    // um link focado pelo teclado precisa estar dentro da tela
-    certs.addEventListener('focusin', (e) => {
-      if (!certs.classList.contains('is-scrolling') || !e.target.matches('.certs__row a:focus-visible')) return;
-      moves.forEach((t) => { t.scrollTrigger.kill(); t.kill(); });
-      certs.classList.remove('is-scrolling');
-      gsap.set('.certs__row', { clearProps: 'transform' });
-      ScrollTrigger.refresh();
-      e.target.scrollIntoView({ block: 'center' });
+    mm.add('(max-width: 899px), (hover: none)', () => {
+      certs.classList.add('is-swipe');
+      return () => certs.classList.remove('is-swipe');
     });
     const count = $('.certs__count');
     const counter = { n: 0 };
@@ -514,6 +522,10 @@
   fillSite();
   window.UI.hoverButtons();
   window.UI.rollText('.bar__nav a, .link');
+  window.UI.viewer($('.viewer'), '.cert', (open) => {
+    root.style.overflow = open ? 'hidden' : '';
+    if (lenis) open ? lenis.stop() : lenis.start();
+  });
   window.UI.spotlight('.mz__card, .timeline li, .process__list li');
   window.UI.languages($('.lang'), () => currentSection);
   placePill = window.UI.slideTabs($('.bar__nav'));
@@ -529,6 +541,7 @@
       gsap.registerPlugin(ScrollTrigger);
       if (window.SplitText) gsap.registerPlugin(SplitText);
       ScrollTrigger.config({ ignoreMobileResize: true });
+      ScrollTrigger.clearScrollMemory('manual');
       if (window.Lenis) {
         lenis = new Lenis({ lerp: 0.11 });
         window.__lenis = lenis;
@@ -577,6 +590,7 @@
     let switched = '';
     try { switched = sessionStorage.getItem('lang-switch') || ''; sessionStorage.removeItem('lang-switch'); } catch { /* sem armazenamento */ }
     const target = switched || location.hash;
+    if (!target) scrollTo(0, 0);
     if (target && target !== '#topo' && $(target)) {
       setTimeout(() => {
         const y = anchors.get(target)?.() ?? $(target).getBoundingClientRect().top + scrollY;

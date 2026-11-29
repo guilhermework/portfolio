@@ -221,6 +221,10 @@ window.I18N = (() => {
     'Curso na Inglaterra e certificado de proficiência': ['Course in England and proficiency certificate', 'Curso en Inglaterra y certificado de dominio', 'Cours en Angleterre et certificat de maîtrise'],
     'Curso de marketing digital': ['Digital marketing course', 'Curso de marketing digital', 'Formation en marketing digital'],
     'certificados pela DIO': ['certificates from DIO', 'certificados por DIO', 'certificats DIO'],
+    'ver': ['view', 'ver', 'voir'],
+    'Anterior': ['Previous', 'Anterior', 'Précédent'],
+    'Próximo': ['Next', 'Siguiente', 'Suivant'],
+    'Abrir PDF': ['Open PDF', 'Abrir PDF', 'Ouvrir le PDF'],
     'Ver a lista completa': ['See the full list', 'Ver la lista completa', 'Voir la liste complète'],
 
     /* contato */
@@ -250,7 +254,7 @@ window.I18N = (() => {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
-      if (node.parentElement.closest('script, style, .certs__rows')) continue;
+      if (node.parentElement.closest('script, style, .certs__rows, .viewer figcaption')) continue;
       const key = node.nodeValue.replace(/\s+/g, ' ').trim();
       if (!key || !T[key]) continue;
       const [, before, after] = node.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/);

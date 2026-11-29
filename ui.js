@@ -106,5 +106,38 @@ window.UI = (() => {
     });
   }
 
-  return { slideTabs, hoverButtons, spotlight, languages, rollText };
+  /* ---------- certificados: abre a imagem grande sem sair da página ---------- */
+  function viewer(dialog, selector, lock) {
+    const cards = $$(selector);
+    const image = $('img', dialog);
+    let at = 0;
+    function show(i) {
+      at = (i + cards.length) % cards.length;
+      const { full, title, date } = cards[at].dataset;
+      image.src = full;
+      image.alt = cards[at].querySelector('img').alt;
+      $('strong', dialog).textContent = title;
+      $('time', dialog).textContent = date;
+      $('.viewer__count', dialog).textContent = `${at + 1} / ${cards.length}`;
+      $('a', dialog).href = cards[at].href;
+    }
+    cards.forEach((card, i) => card.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !dialog.showModal) return; // nova aba continua funcionando
+      e.preventDefault();
+      show(i);
+      dialog.showModal();
+      dialog.focus(); // o teclado começa na janela, sem destacar um botão
+      lock(true);
+    }));
+    $$('[data-step]', dialog).forEach((b) => b.addEventListener('click', () => show(at + Number(b.dataset.step))));
+    $('[data-close]', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(at + 1);
+      if (e.key === 'ArrowLeft') show(at - 1);
+    });
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => lock(false));
+  }
+
+  return { viewer, slideTabs, hoverButtons, spotlight, languages, rollText };
 })();
