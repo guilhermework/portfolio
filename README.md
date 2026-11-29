@@ -24,8 +24,12 @@ O GitHub Pages publica a raiz do branch `main`: basta fazer commit e push. Se o 
 | Textos, projetos, trajetória e certificados | `index.html` |
 | Novo projeto | copie um `<article class="piece ...">`; layouts `piece--full`, `piece--right`, `piece--left`, `piece--type` |
 | Cores | variáveis no topo de `styles.css` |
+| Traduções (EN, ES, FR) | `i18n.js`: a chave é o texto em português do `index.html` |
+| Abertura | `intro.js`: saudações, nome e travessia pela letra "I" (a ideia das saudações vem do Greeting Preloader, de odysseyui, no 21st.dev) |
+| Menu, botões, foco de luz e seletor de idioma | `ui.js`, recriados a partir de padrões do 21st.dev (Slide Tabs; Interactive Hover Button; Spotlight Card) |
 | Fotos do retrato | `assets/retrato*.webp` e `assets/mascara*.webp`, recortadas, com o mesmo enquadramento (1402 × 1122) |
 | Transformação do retrato | `portrait.js` |
+| Títulos, inclinação, seda, selo, curvas e nome no rodapé | `fx.js` |
 | Cursor e botões magnéticos | `cursor.js` |
 | Animações de rolagem | `main.js` |
 
