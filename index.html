@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Guilherme Duarte, desenvolvedor full stack e criador da Prospect</title>
-  <meta name="description" content="Portfólio de Guilherme Ferreira Duarte: desenvolvimento full stack em formação, projetos web, lojas virtuais, sistemas, APIs e a Prospect.">
-  <meta name="theme-color" content="#000000">
+  <title>Guilherme Duarte, desenvolvedor web e criador da Prospect</title>
+  <meta name="description" content="Portfólio de Guilherme Ferreira Duarte: sites, lojas virtuais, sistemas, APIs e experiências digitais. Desenvolvedor full stack em formação e criador da Prospect.">
+  <meta name="theme-color" content="#F5F4F7">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Guilherme Duarte, desenvolvedor full stack">
-  <meta property="og:description" content="Projetos web, lojas virtuais, sistemas, APIs e a Prospect.">
+  <meta property="og:title" content="Guilherme Duarte: código com direção de arte">
+  <meta property="og:description" content="Sites, lojas virtuais, sistemas, APIs e experiências digitais.">
   <meta property="og:url" content="https://guilhermework.github.io/portfolio/">
   <meta property="og:image" content="https://guilhermework.github.io/portfolio/assets/previa.jpg">
   <meta property="og:image:width" content="1200">
@@ -18,10 +18,12 @@
   <link rel="canonical" href="https://guilhermework.github.io/portfolio/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
+  <link rel="preload" as="image" href="assets/retrato.webp" imagesrcset="assets/retrato-sm.webp 800w, assets/retrato.webp 1402w" imagesizes="(max-width: 899px) 140vw, 65vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/mascara.webp" imagesrcset="assets/mascara-sm.webp 800w, assets/mascara.webp 1402w" imagesizes="(max-width: 899px) 140vw, 65vw">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 
   <script>
     // "motion" liga os estados iniciais das animações. Sem ele a página fica estática e completa.
@@ -30,167 +32,210 @@
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script defer src="main.js"></script>
+  <script defer src="portrait.js?v=2"></script>
+  <script defer src="cursor.js?v=2"></script>
+  <script defer src="main.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <div class="curtain" aria-hidden="true"></div>
 
-  <header class="bar" data-bar="dark">
+  <header class="bar" data-bar="light">
     <a class="bar__brand" href="#topo">Guilherme Duarte</a>
     <button class="bar__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav class="bar__nav" id="menu" aria-label="Seções">
+    <nav class="bar__nav" id="menu" aria-label="Principal">
       <a href="#sobre">Sobre</a>
       <a href="#projetos">Projetos</a>
       <a href="#prospect">Prospect</a>
       <a href="#stack">Stack</a>
-      <a class="bar__cta" href="#contato">Contato</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#contato">Contato</a>
     </nav>
   </header>
 
+  <nav class="rail" aria-label="Indicador de seção" data-bar="light">
+    <a href="#topo"><span>Início</span></a>
+    <a href="#sobre"><span>Sobre</span></a>
+    <a href="#projetos"><span>Projetos</span></a>
+    <a href="#prospect"><span>Prospect</span></a>
+    <a href="#stack"><span>Stack</span></a>
+    <a href="#trajetoria"><span>Trajetória</span></a>
+    <a href="#contato"><span>Contato</span></a>
+  </nav>
+
   <main id="conteudo">
 
-    <section class="hero" id="topo" data-theme="dark">
-      <div class="hero__stage">
-        <h1 class="elastic hero__name" aria-label="Guilherme Duarte">
-          <span class="elastic__line" aria-hidden="true">GUILHERME</span>
-          <span class="elastic__line" aria-hidden="true">DUARTE</span>
-        </h1>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="topo" data-theme="light">
+      <h1 class="masthead">
+        <span class="sr-only">Guilherme Duarte, desenvolvedor web</span>
+        <span class="elastic masthead__type" aria-hidden="true"><span class="elastic__line">GUILHERME</span></span>
+      </h1>
+
+      <button class="portrait" type="button" aria-pressed="false" aria-label="Revelar a identidade secreta" data-cursor="">
+        <img class="portrait__img portrait__img--a" src="assets/retrato.webp" srcset="assets/retrato-sm.webp 800w, assets/retrato.webp 1402w" sizes="(max-width: 899px) 140vw, 65vw" width="1402" height="1122" alt="" fetchpriority="high">
+        <img class="portrait__img portrait__img--b" src="assets/mascara.webp" srcset="assets/mascara-sm.webp 800w, assets/mascara.webp 1402w" sizes="(max-width: 899px) 140vw, 65vw" width="1402" height="1122" alt="">
+        <canvas class="portrait__canvas" aria-hidden="true"></canvas>
+      </button>
+      <p class="sr-only">Retrato de Guilherme de óculos escuros e camiseta preta. Ao ativar, ele aparece com o traje do Homem-Aranha.</p>
+
+      <p class="hero__headline">Código com direção de arte.</p>
+
+      <div class="hero__aside">
+        <p>Desenvolvedor full stack em formação. Faço sites, sistemas e experiências digitais, e toco a Prospect.</p>
+        <p class="hero__place">Valparaíso de Goiás, Brasil</p>
+        <p class="hero__status" data-availability hidden></p>
       </div>
-      <div class="hero__floor">
-        <p class="hero__intro">Desenvolvedor full stack em formação e criador da Prospect. Faço sites, lojas virtuais, sistemas e APIs, direto de Valparaíso de Goiás.</p>
-        <div class="actions">
-          <a class="btn btn--solid" href="#projetos">Ver projetos</a>
-          <a class="btn" href="#contato">Falar comigo</a>
-        </div>
+
+      <div class="hero__actions">
+        <a class="btn" href="#projetos" data-magnetic>Ver projetos</a>
+        <a class="link" href="#contato">Falar comigo</a>
       </div>
+
+      <a class="hero__scroll" href="#sobre"><span>Role</span><i aria-hidden="true"></i></a>
+      <p class="hero__hint" aria-hidden="true">Toque na foto</p>
     </section>
 
-    <section class="about" id="sobre" data-theme="violet">
-      <p class="about__statement">Estudo programação e desenvolvo projetos para colocar em prática o que aprendo. Tenho interesse em desenvolvimento web, APIs e cibersegurança.</p>
+    <div class="marquee" data-theme="dark" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group"><span>Desenvolvimento web</span><i></i><span>Interfaces animadas</span><i></i><span>Sistemas e APIs</span><i></i><span>Lojas virtuais</span><i></i></div>
+        <div class="marquee__group"><span>Desenvolvimento web</span><i></i><span>Interfaces animadas</span><i></i><span>Sistemas e APIs</span><i></i><span>Lojas virtuais</span><i></i></div>
+      </div>
+    </div>
 
-      <div class="about__grid">
-        <figure class="about__photo">
-          <div class="about__frame">
-            <img src="assets/londres.webp" width="576" height="456" loading="lazy" alt="Uma pessoa de boné, de costas, diante da Tower Bridge em um dia de céu azul">
-          </div>
-          <figcaption>Tower Bridge, em Londres.</figcaption>
+    <!-- ============ SOBRE ============ -->
+    <section class="about" id="sobre" data-theme="dark">
+      <div class="about__stage">
+        <h2 class="about__title">
+          <span class="about__line">Aprendo</span>
+          <span class="about__line"><em>construindo</em> coisas</span>
+          <span class="about__line">que vão para o ar.</span>
+        </h2>
+        <svg class="about__mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4V96M4 50H96M18 18L82 82M82 18L18 82"/></svg>
+      </div>
+
+      <div class="about__body">
+        <div class="about__intro">
+          <p data-lines>Sou o Guilherme. Estudo programação e coloco cada coisa nova dentro de um projeto que dá para abrir: loja virtual, sistema de hospital, API, jogo 3D no navegador.</p>
+          <p data-lines>Gosto de desenvolvimento web, APIs e cibersegurança. Também fiz um curso de marketing digital, e isso pesa quando penso no que um site precisa resolver para um negócio.</p>
+        </div>
+        <figure class="about__photo" data-speed="-70">
+          <div class="about__frame"><img src="assets/londres.webp?v=2" srcset="assets/londres-sm.webp?v=2 640w, assets/londres.webp?v=2 1125w" sizes="(max-width: 899px) 90vw, 36vw" width="1125" height="2000" loading="lazy" alt="Pessoa de boné e camiseta branca, de costas, diante da Tower Bridge em um dia de céu azul"></div>
+          <figcaption>Londres. Estudei inglês na Inglaterra e tenho certificado de proficiência.</figcaption>
         </figure>
+        <div class="route" role="img" aria-label="Rota de Valparaíso de Goiás até a Inglaterra">
+          <svg viewBox="0 0 600 170" aria-hidden="true">
+            <path class="route__ghost" d="M12 138 C 150 -10, 400 -30, 588 74"/>
+            <path class="route__line" pathLength="1" d="M12 138 C 150 -10, 400 -30, 588 74"/>
+            <circle cx="12" cy="138" r="6"/>
+            <circle class="route__end" cx="588" cy="74" r="6"/>
+          </svg>
+          <div class="route__names" aria-hidden="true"><span>Valparaíso de Goiás</span><span>Inglaterra</span></div>
+        </div>
+      </div>
 
-        <div class="about__side">
-          <dl class="facts">
-            <div><dt>Formação</dt><dd>Escola do Futuro, em andamento</dd></div>
-            <div><dt>Certificados</dt><dd>26 pela DIO, em Node.js, TypeScript, APIs e inteligência artificial</dd></div>
-            <div><dt>Inglês</dt><dd>Curso na Inglaterra e certificado de proficiência</dd></div>
-            <div><dt>Marketing</dt><dd>Curso de marketing digital</dd></div>
+      <div class="process">
+        <h3 data-lines>Como eu conduzo um projeto</h3>
+        <ol class="process__list">
+          <li><span aria-hidden="true">1</span><strong>Entender</strong><p>O negócio, os objetivos, o público e os desafios.</p></li>
+          <li><span aria-hidden="true">2</span><strong>Definir</strong><p>A direção, a estrutura, o design e a experiência.</p></li>
+          <li><span aria-hidden="true">3</span><strong>Construir</strong><p>Desenvolver, testar, refinar e implementar a solução.</p></li>
+          <li><span aria-hidden="true">4</span><strong>Lançar</strong><p>Entregar e preparar o projeto para crescer.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============
+         Para adicionar um projeto, copie um <article class="piece ..."> inteiro.
+         Layouts: piece--full, piece--right, piece--left, piece--type -->
+    <section class="work" id="projetos" data-theme="light">
+      <header class="work__head">
+        <h2>Trabalhos</h2>
+        <p data-lines>Quatro projetos de 2026, mostrados com telas reais de cada um.</p>
+      </header>
+
+      <article class="piece piece--full">
+        <a class="piece__media" href="https://guilhermework.github.io/TokLive/" target="_blank" rel="noopener" data-cursor="abrir" aria-label="Abrir a demonstração do TokArena">
+          <span class="piece__zoom"><img src="assets/tokarena.webp" srcset="assets/tokarena-sm.webp 800w, assets/tokarena.webp 1440w" sizes="92vw" width="1440" height="900" loading="lazy" alt="Painel do TokArena com a prévia de uma arena 3D"></span>
+        </a>
+        <h3 class="piece__title">TokArena</h3>
+        <div class="piece__info">
+          <p class="piece__desc" data-lines>Minigames 3D para LIVEs do TikTok: quem assiste entra no jogo seguindo, curtindo, comentando ou mandando presentes. A demonstração roda com dados simulados.</p>
+          <dl class="piece__meta">
+            <div><dt>Categoria</dt><dd>Plataforma de jogos para LIVEs</dd></div>
+            <div><dt>Ano</dt><dd>2026</dd></div>
+            <div><dt>Tecnologias</dt><dd>React, TypeScript, Three.js, Vite</dd></div>
           </dl>
-
-          <div class="route" role="img" aria-label="Rota de Valparaíso de Goiás até a Inglaterra">
-            <svg viewBox="0 0 600 170" aria-hidden="true">
-              <path class="route__ghost" d="M12 138 C 150 -10, 400 -30, 588 74"/>
-              <path class="route__line" pathLength="1" d="M12 138 C 150 -10, 400 -30, 588 74"/>
-              <circle cx="12" cy="138" r="9"/>
-              <circle class="route__end" cx="588" cy="74" r="9"/>
-            </svg>
-            <div class="route__names" aria-hidden="true"><span>Valparaíso de Goiás</span><span>Inglaterra</span></div>
-          </div>
+          <p class="piece__links"><a class="link" href="https://guilhermework.github.io/TokLive/" target="_blank" rel="noopener">Abrir demonstração</a><a class="link" href="https://github.com/guilhermework/TokLive" target="_blank" rel="noopener">Ver código</a></p>
         </div>
+      </article>
+
+      <article class="piece piece--right">
+        <a class="piece__media" href="https://guilhermework.github.io/sistemaMV/" target="_blank" rel="noopener" data-cursor="abrir" aria-label="Ver a vitrine da MV Multimarcas">
+          <span class="piece__zoom"><img src="assets/mv.webp" srcset="assets/mv-sm.webp 800w, assets/mv.webp 1440w" sizes="(max-width: 899px) 92vw, 62vw" width="1440" height="900" loading="lazy" alt="Página inicial da loja MV Multimarcas"></span>
+        </a>
+        <h3 class="piece__title">MV<br>Multimarcas</h3>
+        <div class="piece__info">
+          <p class="piece__desc" data-lines>Loja virtual com catálogo, carrinho, pedidos, integração com PayPal, área do cliente e painel administrativo.</p>
+          <dl class="piece__meta">
+            <div><dt>Categoria</dt><dd>Loja virtual</dd></div>
+            <div><dt>Ano</dt><dd>2026</dd></div>
+            <div><dt>Tecnologias</dt><dd>React, TypeScript, Tailwind CSS, FastAPI, MongoDB</dd></div>
+          </dl>
+          <p class="piece__links"><a class="link" href="https://guilhermework.github.io/sistemaMV/" target="_blank" rel="noopener">Ver a vitrine</a><a class="link" href="https://github.com/guilhermework/sistemaMV" target="_blank" rel="noopener">Ver código</a></p>
+        </div>
+        <figure class="piece__detail" data-speed="-130" aria-hidden="true"><img src="assets/mv-2.webp" width="900" height="562" loading="lazy" alt=""></figure>
+      </article>
+
+      <article class="piece piece--left">
+        <a class="piece__media" href="https://evo-reformas.vercel.app" target="_blank" rel="noopener" data-cursor="abrir" aria-label="Abrir o site da EVO Obras e Reformas">
+          <span class="piece__zoom"><img src="assets/evo.webp" srcset="assets/evo-sm.webp 800w, assets/evo.webp 1440w" sizes="(max-width: 899px) 92vw, 62vw" width="1440" height="900" loading="lazy" alt="Página inicial do site da EVO Obras e Reformas"></span>
+        </a>
+        <h3 class="piece__title">EVO Obras<br>&amp; Reformas</h3>
+        <div class="piece__info">
+          <p class="piece__desc" data-lines>Site para uma empresa de obras e reformas, com projetos em fotos, etapas do trabalho e pedido de orçamento pelo WhatsApp.</p>
+          <dl class="piece__meta">
+            <div><dt>Categoria</dt><dd>Site institucional</dd></div>
+            <div><dt>Ano</dt><dd>2026</dd></div>
+            <div><dt>Tecnologias</dt><dd>HTML, CSS, JavaScript, GSAP, Lenis</dd></div>
+          </dl>
+          <p class="piece__links"><a class="link" href="https://evo-reformas.vercel.app" target="_blank" rel="noopener">Abrir o site</a><a class="link" href="https://github.com/guilhermework/evo-reformas" target="_blank" rel="noopener">Ver código</a></p>
+        </div>
+        <figure class="piece__detail" data-speed="-150" aria-hidden="true"><img src="assets/evo-2.webp" width="900" height="562" loading="lazy" alt=""></figure>
+      </article>
+
+      <article class="piece piece--type">
+        <h3 class="piece__title">Hospital<br>São Lucas</h3>
+        <a class="piece__media" href="https://github.com/guilhermework/hospital" target="_blank" rel="noopener" data-cursor="código" aria-label="Ver o código do sistema do Hospital São Lucas">
+          <span class="piece__zoom"><img src="assets/hospital.webp" srcset="assets/hospital-sm.webp 800w, assets/hospital.webp 1440w" sizes="(max-width: 899px) 92vw, 54vw" width="1440" height="900" loading="lazy" alt="Tela de acesso do sistema do Hospital São Lucas"></span>
+        </a>
+        <div class="piece__info">
+          <p class="piece__desc" data-lines>Sistema de gestão hospitalar que leva o paciente do atendimento à triagem e à consulta, com chamada em um painel de TV.</p>
+          <dl class="piece__meta">
+            <div><dt>Categoria</dt><dd>Sistema de gestão</dd></div>
+            <div><dt>Ano</dt><dd>2026</dd></div>
+            <div><dt>Tecnologias</dt><dd>JavaScript, Node.js, Express</dd></div>
+          </dl>
+          <p class="piece__links"><a class="link" href="https://github.com/guilhermework/hospital" target="_blank" rel="noopener">Ver código</a></p>
+        </div>
+      </article>
+
+      <div class="more">
+        <h3 data-lines>Mais código no GitHub</h3>
+        <ul class="rows">
+          <li><a href="https://github.com/guilhermework/formula1" target="_blank" rel="noopener" data-cursor="código"><strong>API de Fórmula 1</strong><span>Equipes, pilotos e carros, com filtros de busca.</span><em>TypeScript, Fastify</em></a></li>
+          <li><a href="https://github.com/guilhermework/carrinho-shopee" target="_blank" rel="noopener" data-cursor="código"><strong>Carrinho de compras</strong><span>Adiciona, remove, lista itens e calcula o total no terminal.</span><em>Node.js</em></a></li>
+          <li><a href="https://github.com/guilhermework/qr-code" target="_blank" rel="noopener" data-cursor="código"><strong>Utilitários de e-commerce</strong><span>Gera QR Code e senha e calcula taxa simples ou composta.</span><em>Node.js</em></a></li>
+          <li><a href="https://github.com/guilhermework/backend" target="_blank" rel="noopener" data-cursor="código"><strong>Cadastro de alunos</strong><span>Formulário, API e tabela ligados para cadastrar e editar.</span><em>JavaScript, Node.js</em></a></li>
+          <li><a href="https://github.com/guilhermework/mariokart" target="_blank" rel="noopener" data-cursor="código"><strong>Simulador Hexatombe</strong><span>Confrontos por rodada, a partir do desafio Mario Kart.JS.</span><em>Node.js</em></a></li>
+        </ul>
       </div>
     </section>
 
-    <section class="work" id="projetos" data-theme="dark">
-      <div class="work__pin">
-        <div class="work__track">
-          <div class="work__intro">
-            <h2>Projetos</h2>
-            <p>Quatro trabalhos que mostram o que sei construir hoje. As imagens são telas reais de cada um.</p>
-          </div>
-
-          <article class="proj">
-            <a class="proj__shot" href="https://guilhermework.github.io/TokLive/" target="_blank" rel="noopener" aria-label="Abrir a demonstração do TokArena">
-              <img src="assets/tokarena.webp" srcset="assets/tokarena-sm.webp 800w, assets/tokarena.webp 1440w" sizes="(min-width: 900px) 62vw, 92vw" width="1440" height="900" loading="lazy" alt="Painel do TokArena com prévia de uma arena 3D">
-              <span class="proj__tint" aria-hidden="true"></span>
-            </a>
-            <div class="proj__info">
-              <h3>TokArena</h3>
-              <p>Minigames 3D para LIVEs do TikTok: quem assiste entra no jogo seguindo, curtindo, comentando ou mandando presentes. A demonstração roda com dados simulados.</p>
-              <p class="proj__stack">React, TypeScript, Three.js e Vite</p>
-              <div class="actions">
-                <a class="btn btn--solid" href="https://guilhermework.github.io/TokLive/" target="_blank" rel="noopener">Abrir demonstração</a>
-                <a class="btn" href="https://github.com/guilhermework/TokLive" target="_blank" rel="noopener">Ver código</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj">
-            <a class="proj__shot" href="https://guilhermework.github.io/sistemaMV/" target="_blank" rel="noopener" aria-label="Ver a vitrine da MV Multimarcas">
-              <img src="assets/mv.webp" srcset="assets/mv-sm.webp 800w, assets/mv.webp 1440w" sizes="(min-width: 900px) 62vw, 92vw" width="1440" height="900" loading="lazy" alt="Página inicial da loja MV Multimarcas">
-              <span class="proj__tint" aria-hidden="true"></span>
-            </a>
-            <div class="proj__info">
-              <h3>MV Multimarcas</h3>
-              <p>Loja virtual com catálogo, carrinho, pedidos, integração com PayPal, área do cliente e painel administrativo.</p>
-              <p class="proj__stack">React, TypeScript, Tailwind CSS, FastAPI e MongoDB</p>
-              <div class="actions">
-                <a class="btn btn--solid" href="https://guilhermework.github.io/sistemaMV/" target="_blank" rel="noopener">Ver a vitrine</a>
-                <a class="btn" href="https://github.com/guilhermework/sistemaMV" target="_blank" rel="noopener">Ver código</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj">
-            <a class="proj__shot" href="https://evo-reformas.vercel.app" target="_blank" rel="noopener" aria-label="Abrir o site da EVO Obras e Reformas">
-              <img src="assets/evo.webp" srcset="assets/evo-sm.webp 800w, assets/evo.webp 1440w" sizes="(min-width: 900px) 62vw, 92vw" width="1440" height="900" loading="lazy" alt="Página inicial do site da EVO Obras e Reformas">
-              <span class="proj__tint" aria-hidden="true"></span>
-            </a>
-            <div class="proj__info">
-              <h3>EVO Obras &amp; Reformas</h3>
-              <p>Site para uma empresa de obras e reformas, com projetos em fotos, etapas do trabalho e pedido de orçamento pelo WhatsApp.</p>
-              <p class="proj__stack">HTML, CSS, JavaScript, GSAP e Lenis</p>
-              <div class="actions">
-                <a class="btn btn--solid" href="https://evo-reformas.vercel.app" target="_blank" rel="noopener">Abrir o site</a>
-                <a class="btn" href="https://github.com/guilhermework/evo-reformas" target="_blank" rel="noopener">Ver código</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj">
-            <a class="proj__shot" href="https://github.com/guilhermework/hospital" target="_blank" rel="noopener" aria-label="Ver o código do sistema do Hospital São Lucas">
-              <img src="assets/hospital.webp" srcset="assets/hospital-sm.webp 800w, assets/hospital.webp 1440w" sizes="(min-width: 900px) 62vw, 92vw" width="1440" height="900" loading="lazy" alt="Tela de acesso do sistema do Hospital São Lucas">
-              <span class="proj__tint" aria-hidden="true"></span>
-            </a>
-            <div class="proj__info">
-              <h3>Hospital São Lucas</h3>
-              <p>Sistema de gestão hospitalar que leva o paciente do atendimento à triagem e à consulta, com chamada em um painel de TV.</p>
-              <p class="proj__stack">JavaScript, Node.js e Express</p>
-              <div class="actions">
-                <a class="btn btn--solid" href="https://github.com/guilhermework/hospital" target="_blank" rel="noopener">Ver código</a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="work__progress" aria-hidden="true"><span></span></div>
-      </div>
-    </section>
-
-    <section class="more" data-theme="dark" aria-labelledby="more-title">
-      <h2 id="more-title">Mais código no GitHub</h2>
-      <ul class="rows">
-        <li><a href="https://github.com/guilhermework/formula1" target="_blank" rel="noopener">
-          <strong>API de Fórmula 1</strong><span>Equipes, pilotos e carros, com filtros de busca.</span><em>TypeScript, Fastify</em></a></li>
-        <li><a href="https://github.com/guilhermework/carrinho-shopee" target="_blank" rel="noopener">
-          <strong>Carrinho de compras</strong><span>Adiciona, remove, lista itens e calcula o total no terminal.</span><em>Node.js</em></a></li>
-        <li><a href="https://github.com/guilhermework/qr-code" target="_blank" rel="noopener">
-          <strong>Utilitários de e-commerce</strong><span>Gera QR Code e senha e calcula taxa simples ou composta.</span><em>Node.js</em></a></li>
-        <li><a href="https://github.com/guilhermework/backend" target="_blank" rel="noopener">
-          <strong>Cadastro de alunos</strong><span>Formulário, API e tabela ligados para cadastrar e editar.</span><em>JavaScript, Node.js</em></a></li>
-        <li><a href="https://github.com/guilhermework/mariokart" target="_blank" rel="noopener">
-          <strong>Simulador Hexatombe</strong><span>Confrontos por rodada, a partir do desafio Mario Kart.JS.</span><em>Node.js</em></a></li>
-      </ul>
-    </section>
-
-    <section class="prospect" id="prospect" data-theme="light">
+    <!-- ============ PROSPECT ============ -->
+    <section class="prospect" id="prospect" data-theme="dark">
       <div class="prospect__stage">
         <svg class="star" viewBox="0 0 232 254" aria-hidden="true">
           <path class="star__path" d="M227.4 7.8L161.4 136.8L215.8 246.6L110.9 183L6 246.1L55.1 147.8L6.3 116L49.4 115.5L86.9 138L66.4 181.1L110.3 154.8L155.4 181L134 137.1L167.4 72.1L94.3 115L74.1 114.3L86.3 91.3ZM110.4 35.9L121.9 58.9L92.3 76.3Z"/>
@@ -201,12 +246,12 @@
 
       <div class="prospect__body">
         <div class="prospect__text">
-          <p class="prospect__lead">A Prospect é a minha empresa: tecnologia, desenvolvimento e marketing para negócios que querem crescer no digital.</p>
-          <p>Ajudamos quem quer tirar a empresa do papel, do primeiro passo até a presença online funcionando.</p>
-          <div class="actions">
-            <a class="btn btn--solid" href="https://prospect-site-tan.vercel.app" target="_blank" rel="noopener">Conhecer a Prospect</a>
-            <a class="btn" href="https://github.com/guilhermework/prospect-site" target="_blank" rel="noopener">Ver o código do site</a>
-          </div>
+          <p class="prospect__lead" data-lines>A Prospect é a minha empresa: tecnologia, desenvolvimento e marketing para negócios que querem crescer no digital.</p>
+          <p data-lines>Ajudamos quem quer tirar a empresa do papel, do primeiro passo até a presença online funcionando.</p>
+          <p class="prospect__links">
+            <a class="btn" href="https://prospect-site-tan.vercel.app" target="_blank" rel="noopener" data-magnetic>Conhecer a Prospect</a>
+            <a class="link" href="https://github.com/guilhermework/prospect-site" target="_blank" rel="noopener">Ver o código do site</a>
+          </p>
         </div>
         <ul class="services" aria-label="O que a Prospect faz">
           <li>Sites</li>
@@ -218,33 +263,55 @@
         </ul>
       </div>
 
-      <a class="prospect__shot" href="https://prospect-site-tan.vercel.app" target="_blank" rel="noopener" aria-label="Abrir o site da Prospect">
-        <img src="assets/prospect.webp" srcset="assets/prospect-sm.webp 800w, assets/prospect.webp 1440w" sizes="92vw" width="1440" height="900" loading="lazy" alt="Página inicial do site da Prospect, com a estrela e a frase Não sabe por onde começar? A gente ajuda.">
+      <a class="prospect__shot" href="https://prospect-site-tan.vercel.app" target="_blank" rel="noopener" data-cursor="abrir" aria-label="Abrir o site da Prospect">
+        <img src="assets/prospect.webp" srcset="assets/prospect-sm.webp 800w, assets/prospect.webp 1440w" sizes="92vw" width="1440" height="900" loading="lazy" alt="Página inicial do site da Prospect, com a estrela e a frase: Não sabe por onde começar? A gente ajuda.">
       </a>
     </section>
 
-    <section class="stack" id="stack" data-theme="dark">
+    <!-- ============ STACK ============ -->
+    <section class="stack" id="stack" data-theme="light">
       <div class="stack__pin">
         <div class="stack__text">
-          <h2>Full stack, camada por camada</h2>
+          <h2>Stack, camada por camada</h2>
           <div class="stack__panels">
             <article class="layer is-active">
               <h3>Interface</h3>
               <p>O que a pessoa vê e toca: páginas responsivas, animações e cenas 3D.</p>
-              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Three.js</li><li>GSAP</li></ul>
-              <p class="layer__used">Usado no TokArena, na MV Multimarcas, na EVO e no site da Prospect.</p>
+              <ul class="tags">
+                <li><button type="button" data-use="HTML: no site da EVO e no Hospital São Lucas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/html5.svg)"></i>HTML</button></li>
+                <li><button type="button" data-use="CSS: no site da EVO, no Hospital São Lucas e neste portfólio."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/css3.svg)"></i>CSS</button></li>
+                <li><button type="button" data-use="JavaScript: na EVO, no Hospital São Lucas e neste portfólio."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/javascript.svg)"></i>JavaScript</button></li>
+                <li><button type="button" data-use="TypeScript: no TokArena, na MV Multimarcas, na Prospect e na API de Fórmula 1."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/typescript.svg)"></i>TypeScript</button></li>
+                <li><button type="button" data-use="React: no TokArena, na MV Multimarcas e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/react.svg)"></i>React</button></li>
+                <li><button type="button" data-use="Vite: no TokArena, na MV Multimarcas e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/vite.svg)"></i>Vite</button></li>
+                <li><button type="button" data-use="Tailwind CSS: na MV Multimarcas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/tailwindcss.svg)"></i>Tailwind CSS</button></li>
+                <li><button type="button" data-use="Three.js: no TokArena e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/threedotjs.svg)"></i>Three.js</button></li>
+                <li><button type="button" data-use="GSAP: na EVO, na Prospect e neste portfólio."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/greensock.svg)"></i>GSAP</button></li>
+              </ul>
+              <p class="layer__use" aria-live="polite">Escolha uma tecnologia para ver onde usei.</p>
             </article>
             <article class="layer">
               <h3>API</h3>
               <p>As regras do sistema: rotas, autenticação e a conversa entre tela e dados.</p>
-              <ul class="tags"><li>Node.js</li><li>Express</li><li>Fastify</li><li>Python</li><li>FastAPI</li></ul>
-              <p class="layer__used">Usado na MV Multimarcas, no Hospital São Lucas e na API de Fórmula 1.</p>
+              <ul class="tags">
+                <li><button type="button" data-use="Node.js: no Hospital São Lucas, na API de Fórmula 1 e nos utilitários de terminal."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/nodedotjs.svg)"></i>Node.js</button></li>
+                <li><button type="button" data-use="Express: no Hospital São Lucas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/express.svg)"></i>Express</button></li>
+                <li><button type="button" data-use="Fastify: na API de Fórmula 1."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fastify.svg)"></i>Fastify</button></li>
+                <li><button type="button" data-use="Python: no back-end da MV Multimarcas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg)"></i>Python</button></li>
+                <li><button type="button" data-use="FastAPI: na MV Multimarcas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fastapi.svg)"></i>FastAPI</button></li>
+              </ul>
+              <p class="layer__use" aria-live="polite">Escolha uma tecnologia para ver onde usei.</p>
             </article>
             <article class="layer">
               <h3>Dados e publicação</h3>
               <p>Onde as informações ficam guardadas e como o projeto chega até a internet.</p>
-              <ul class="tags"><li>MongoDB</li><li>Git</li><li>GitHub</li><li>Vercel</li></ul>
-              <p class="layer__used">Usado na MV Multimarcas, no TokArena, na EVO e na Prospect.</p>
+              <ul class="tags">
+                <li><button type="button" data-use="MongoDB: na MV Multimarcas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mongodb.svg)"></i>MongoDB</button></li>
+                <li><button type="button" data-use="Git: no versionamento dos meus projetos."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/git.svg)"></i>Git</button></li>
+                <li><button type="button" data-use="GitHub: onde o código fica, e onde este portfólio é publicado."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg)"></i>GitHub</button></li>
+                <li><button type="button" data-use="Vercel: na EVO e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/vercel.svg)"></i>Vercel</button></li>
+              </ul>
+              <p class="layer__use" aria-live="polite">Escolha uma tecnologia para ver onde usei.</p>
             </article>
           </div>
         </div>
@@ -258,64 +325,102 @@
       </div>
     </section>
 
-    <section class="certs" data-theme="light" aria-labelledby="certs-title">
-      <div class="certs__head">
-        <h2 id="certs-title"><span class="certs__count">26</span> certificados pela DIO</h2>
-        <a class="btn btn--solid" href="https://github.com/guilhermework/guilhermework/blob/main/certificados.md" target="_blank" rel="noopener">Ver a lista completa</a>
+    <!-- ============ TRAJETÓRIA ============ -->
+    <section class="path" id="trajetoria" data-theme="dark">
+      <header class="path__head">
+        <h2>Trajetória</h2>
+        <p data-lines>As datas vêm dos meus repositórios e certificados.</p>
+      </header>
+
+      <div class="path__body">
+        <div class="path__year" aria-hidden="true"><span>2025</span></div>
+        <ol class="timeline">
+          <li data-year="2025"><time datetime="2025-05">Maio de 2025</time><h3>Primeiro repositório</h3><p>Entrei no GitHub e comecei a versionar meus sites.</p></li>
+          <li data-year="2025"><time datetime="2025-11">Novembro e dezembro de 2025</time><h3>Sites de estudo</h3><p>Páginas em HTML, CSS e JavaScript, e um projeto feito em colaboração.</p></li>
+          <li data-year="2026"><time datetime="2026-03">Março de 2026</time><h3>Bootcamp na DIO</h3><p>Inteligência artificial generativa, copilotos de código e os primeiros passos em Node.js.</p></li>
+          <li data-year="2026"><time datetime="2026-04">Abril de 2026</time><h3>Node.js e TypeScript</h3><p>API de Fórmula 1, carrinho de compras, simulador de corridas e utilitários de e-commerce.</p></li>
+          <li data-year="2026"><time datetime="2026-09">Setembro e outubro de 2026</time><h3>Sistemas web</h3><p>A MV Multimarcas, com React, FastAPI e MongoDB, e um cadastro de alunos ligado a uma API.</p></li>
+          <li data-year="2026"><time datetime="2026-11">Novembro de 2026</time><h3>Quatro projetos em um mês</h3><p>Hospital São Lucas, TokArena, o site da EVO e o site da Prospect.</p></li>
+        </ol>
       </div>
-      <div class="certs__rows">
-        <ul class="certs__row">
-          <li><a href="https://hermes.dio.me/certificates/XMK5XAEH.pdf" target="_blank" rel="noopener">API da Fórmula 1 com Node.js e Fastify</a></li>
-          <li>Introdução ao desenvolvimento de API</li>
-          <li><a href="https://hermes.dio.me/certificates/7VR7JOUE.pdf" target="_blank" rel="noopener">TypeScript para devs Node.js</a></li>
-          <li>Debugging com Node.js</li>
-          <li>TypeScript em projetos Node.js</li>
-          <li>TypeScript e Supersets</li>
-          <li>Variáveis de ambiente com NPM</li>
-          <li>NPM Scripts em Node.js</li>
-          <li>Gerenciando pacotes com Node</li>
-        </ul>
-        <ul class="certs__row">
-          <li><a href="https://hermes.dio.me/certificates/IBEREGDE.pdf" target="_blank" rel="noopener">Carrinho de compras da Shopee com Node.js</a></li>
-          <li>Node Modules</li>
-          <li>Modularização com CommonJS</li>
-          <li>Modularização com ECMAScript Modules</li>
-          <li>Fundamentos Node.js</li>
-          <li>Inicializando projetos Node.js</li>
-          <li>Ambiente de desenvolvimento Node.js</li>
-          <li>Simulador de corridas do Mario Kart</li>
-          <li>Introdução ao Node.js</li>
-        </ul>
-        <ul class="certs__row">
-          <li>Desenvolvimento com inteligência artificial</li>
-          <li>Bem-vindo ao mundo do Node.js</li>
-          <li>IA como copiloto para novas features</li>
-          <li>Copilotos de desenvolvimento de software</li>
-          <li>O que são IAs generativas</li>
-          <li>Impacto da IA no mundo atual</li>
-          <li>Machine Learning, LLMs e agentes</li>
-          <li>Jornada para o Futuro</li>
-        </ul>
+
+      <dl class="path__now">
+        <div><dt>Em andamento</dt><dd>Escola do Futuro</dd></div>
+        <div><dt>Inglês</dt><dd>Curso na Inglaterra e certificado de proficiência</dd></div>
+        <div><dt>Marketing</dt><dd>Curso de marketing digital</dd></div>
+      </dl>
+
+      <div class="certs">
+        <div class="certs__head">
+          <h3 class="certs__title"><span class="certs__count">26</span> certificados pela DIO</h3>
+          <a class="link" href="https://github.com/guilhermework/guilhermework/blob/main/certificados.md" target="_blank" rel="noopener">Ver a lista completa</a>
+        </div>
+        <div class="certs__rows">
+          <ul class="certs__row">
+            <li><a href="https://hermes.dio.me/certificates/XMK5XAEH.pdf" target="_blank" rel="noopener">API da Fórmula 1 com Node.js e Fastify</a></li>
+            <li>Introdução ao desenvolvimento de API</li>
+            <li><a href="https://hermes.dio.me/certificates/7VR7JOUE.pdf" target="_blank" rel="noopener">TypeScript para devs Node.js</a></li>
+            <li>Debugging com Node.js</li>
+            <li>TypeScript em projetos Node.js</li>
+            <li>TypeScript e Supersets</li>
+            <li>Variáveis de ambiente com NPM</li>
+            <li>NPM Scripts em Node.js</li>
+            <li>Gerenciando pacotes com Node</li>
+          </ul>
+          <ul class="certs__row">
+            <li><a href="https://hermes.dio.me/certificates/IBEREGDE.pdf" target="_blank" rel="noopener">Carrinho de compras da Shopee com Node.js</a></li>
+            <li>Node Modules</li>
+            <li>Modularização com CommonJS</li>
+            <li>Modularização com ECMAScript Modules</li>
+            <li>Fundamentos Node.js</li>
+            <li>Inicializando projetos Node.js</li>
+            <li>Ambiente de desenvolvimento Node.js</li>
+            <li>Simulador de corridas do Mario Kart</li>
+            <li>Introdução ao Node.js</li>
+          </ul>
+          <ul class="certs__row">
+            <li>Desenvolvimento com inteligência artificial</li>
+            <li>Bem-vindo ao mundo do Node.js</li>
+            <li>IA como copiloto para novas features</li>
+            <li>Copilotos de desenvolvimento de software</li>
+            <li>O que são IAs generativas</li>
+            <li>Impacto da IA no mundo atual</li>
+            <li>Machine Learning, LLMs e agentes</li>
+            <li>Jornada para o Futuro</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="contact" id="contato" data-theme="violet">
-      <h2 class="elastic contact__title" aria-label="Vamos conversar">
-        <span class="elastic__line" aria-hidden="true">VAMOS</span>
-        <span class="elastic__line" aria-hidden="true">CONVERSAR</span>
+    <!-- ============ CONTATO ============ -->
+    <section class="contact" id="contato" data-theme="light">
+      <h2 class="contact__heading">
+        <span class="sr-only">Me conta sua ideia</span>
+        <span class="elastic contact__title" aria-hidden="true">
+          <span class="elastic__line">ME CONTA</span>
+          <span class="elastic__line">SUA IDEIA</span>
+        </span>
       </h2>
       <div class="contact__body">
-        <p>Tem um projeto, uma vaga ou uma ideia que ainda está no papel? Me chama.</p>
-        <div class="actions">
-          <a class="btn btn--solid" href="https://wa.me/5561995662684?text=Oi%2C%20Guilherme!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-          <a class="btn" href="https://github.com/guilhermework" target="_blank" rel="noopener">Ver meu GitHub</a>
-        </div>
+        <p data-lines>Pode ser um site, uma loja, um sistema ou algo que ainda está no rascunho. Eu ajudo a colocar no ar.</p>
+        <a class="contact__cta" href="https://wa.me/5561995662684?text=Oi%2C%20Guilherme!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener" data-magnetic data-cursor="chamar"><span>Chamar no WhatsApp</span></a>
       </div>
-      <footer class="foot">
-        <span>Guilherme Ferreira Duarte, Valparaíso de Goiás</span>
-        <a href="#topo">Voltar ao topo</a>
-      </footer>
+      <ul class="contact__list" data-contacts>
+        <li><a href="https://wa.me/5561995662684" target="_blank" rel="noopener"><span>WhatsApp</span><strong>+55 61 99566-2684</strong></a></li>
+        <li><a href="https://github.com/guilhermework" target="_blank" rel="noopener"><span>GitHub</span><strong>guilhermework</strong></a></li>
+      </ul>
     </section>
   </main>
+
+  <footer class="foot" data-theme="dark">
+    <svg class="foot__mark" viewBox="0 0 232 254" aria-hidden="true"><path d="M227.4 7.8L161.4 136.8L215.8 246.6L110.9 183L6 246.1L55.1 147.8L6.3 116L49.4 115.5L86.9 138L66.4 181.1L110.3 154.8L155.4 181L134 137.1L167.4 72.1L94.3 115L74.1 114.3L86.3 91.3ZM110.4 35.9L121.9 58.9L92.3 76.3Z"/></svg>
+    <p>Guilherme Ferreira Duarte, <span data-current-year>2026</span></p>
+    <ul data-socials>
+      <li><a class="link" href="https://github.com/guilhermework" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a class="link" href="https://wa.me/5561995662684" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a class="link" href="https://prospect-site-tan.vercel.app" target="_blank" rel="noopener">Prospect</a></li>
+    </ul>
+    <a class="link foot__top" href="#topo">Voltar ao topo</a>
+  </footer>
 </body>
 </html>

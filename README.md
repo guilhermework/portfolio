@@ -1,8 +1,8 @@
 # Portfólio de Guilherme Ferreira Duarte
 
-Site estático (HTML, CSS e JavaScript), sem etapa de build. Animações com GSAP 3.13 + ScrollTrigger e rolagem suave com Lenis, carregados por CDN. Fontes Anybody e Hanken Grotesk (Google Fonts).
-
 No ar em https://guilhermework.github.io/portfolio/
+
+Site estático (HTML, CSS e JavaScript), sem etapa de build. GSAP 3.13 (ScrollTrigger e SplitText) e Lenis por CDN, fontes Anybody e Hanken Grotesk (Google Fonts), ícones Simple Icons e um shader WebGL próprio na transformação do retrato.
 
 ## Rodar no computador
 
@@ -14,15 +14,19 @@ Rode na raiz deste repositório e abra http://localhost:4188.
 
 ## Publicar
 
-O GitHub Pages publica a raiz do branch `main`: basta fazer commit e push. Se o endereço mudar, atualize `canonical`, `og:url` e `og:image` no `index.html`.
+O GitHub Pages publica a raiz do branch `main`: basta fazer commit e push. Se o endereço mudar, atualize `canonical`, `og:url`, `og:image` e os caminhos no `index.html`.
 
 ## Onde mudar cada coisa
 
 | O quê | Onde |
 |---|---|
-| Textos, projetos, certificados e contatos | `index.html` |
-| Cores (roxo, preto, branco) | variáveis no topo de `styles.css` |
-| Animações | `main.js` |
-| Capturas dos projetos | `assets/` (`nome.webp` com 1440 px e `nome-sm.webp` com 800 px) |
+| Email, LinkedIn, Instagram e disponibilidade | objeto `SITE` no topo de `main.js` (vazio não aparece) |
+| Textos, projetos, trajetória e certificados | `index.html` |
+| Novo projeto | copie um `<article class="piece ...">`; layouts `piece--full`, `piece--right`, `piece--left`, `piece--type` |
+| Cores | variáveis no topo de `styles.css` |
+| Fotos do retrato | `assets/retrato*.webp` e `assets/mascara*.webp`, recortadas, com o mesmo enquadramento (1402 × 1122) |
+| Transformação do retrato | `portrait.js` |
+| Cursor e botões magnéticos | `cursor.js` |
+| Animações de rolagem | `main.js` |
 
 Com "reduzir movimento" ligado no sistema, ou se as bibliotecas não carregarem, o site aparece parado e completo.
