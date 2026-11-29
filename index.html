@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=5">
 
   <script>
     // "motion" liga os estados iniciais das animações. Sem ele a página fica estática e completa.
@@ -36,7 +36,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script defer src="portrait.js?v=2"></script>
   <script defer src="cursor.js?v=2"></script>
-  <script defer src="main.js?v=2"></script>
+  <script defer src="main.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -313,6 +313,22 @@
               </ul>
               <p class="layer__use" aria-live="polite">Escolha uma tecnologia para ver onde usei.</p>
             </article>
+            <article class="layer">
+              <h3>Segurança</h3>
+              <p>O que protege contas, dados e o próprio site, da tela até o banco.</p>
+              <ul class="tags">
+                <li><button type="button" data-use="bcrypt: as senhas são guardadas como hash na loja de moda urbana.">bcrypt</button></li>
+                <li><button type="button" data-use="JWT em cookies: sessão em cookies httpOnly e SameSite na loja de moda urbana.">JWT em cookies</button></li>
+                <li><button type="button" data-use="MFA: código de aplicativo autenticador e códigos de recuperação para a equipe da loja de moda urbana.">MFA</button></li>
+                <li><button type="button" data-use="Perfis de acesso: as rotas protegidas da loja de moda urbana conferem o papel de quem entrou.">Perfis de acesso</button></li>
+                <li><button type="button" data-use="Limite de tentativas: no login e no cadastro da loja de moda urbana.">Limite de tentativas</button></li>
+                <li><button type="button" data-use="Proteção de origem: o back-end da loja de moda urbana recusa envios vindos de outros sites.">Proteção de origem</button></li>
+                <li><button type="button" data-use="CSP e cabeçalhos: configurados na loja de moda urbana e no site da Prospect.">CSP e cabeçalhos</button></li>
+                <li><button type="button" data-use="Row Level Security: no banco do TokArena, cada criador só lê o que é dele.">Row Level Security</button></li>
+                <li><button type="button" data-use="Testes de segurança: automatizados no back-end e no navegador, na loja de moda urbana.">Testes de segurança</button></li>
+              </ul>
+              <p class="layer__use" aria-live="polite">Escolha um item para ver onde usei.</p>
+            </article>
           </div>
         </div>
         <div class="stack__scene" aria-hidden="true">
@@ -320,6 +336,7 @@
             <div class="slab is-active"><b>Interface</b></div>
             <div class="slab"><b>API</b></div>
             <div class="slab"><b>Dados</b></div>
+            <div class="slab"><b>Segurança</b></div>
           </div>
         </div>
       </div>

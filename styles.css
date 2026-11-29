@@ -301,7 +301,7 @@ p { text-wrap: pretty; }
 .stack__iso { --size: min(25vw, 42svh); position: relative; width: var(--size); height: var(--size); transform-style: preserve-3d; transform: rotateX(57deg) rotateZ(-42deg); }
 .slab { position: absolute; inset: 0; border: 1.5px solid var(--ink); background: var(--paper); display: flex; align-items: flex-end; padding: 1.5rem; transform-style: preserve-3d; transition: background-color 280ms ease, border-color 280ms ease, color 280ms ease; }
 .slab::after { content: ""; position: absolute; inset: -1.5px; background: var(--ink); transform: translateZ(-14px); }
-.slab b { font-family: var(--display); font-weight: 850; font-size: calc(var(--size, 20rem) * 0.125); line-height: 1; }
+.slab b { font-family: var(--display); font-weight: 850; font-size: calc(var(--size, 20rem) * 0.115); line-height: 1; }
 .slab.is-active { background: var(--purple); border-color: var(--purple); color: #fff; }
 .slab.is-active::after { background: var(--deep); }
 
@@ -433,6 +433,28 @@ p { text-wrap: pretty; }
   .contact { min-height: 0; }
   .contact__cta { margin-inline: auto 0; }
 }
+
+/* ---------- cantos: a assinatura das bordas ----------
+   Dois cantos amplos em diagonal (topo direito e base esquerda) e dois quase retos,
+   em botões, etiquetas, imagens e camadas. Cada seção repete o gesto no topo direito. */
+:root {
+  --corner-min: 0.375rem;
+  --corner-tag: 1rem;
+  --corner-btn: 1.4rem;
+  --corner-img: clamp(1.75rem, 4.5vw, 4.5rem);
+  --corner-section: clamp(2.5rem, 9vw, 8.5rem);
+}
+.btn, .bar__toggle, .skip, .rows a { border-radius: var(--corner-min) var(--corner-btn); }
+.tags button, .rail span { border-radius: var(--corner-min) var(--corner-tag); }
+.piece__media, .prospect__shot, .about__frame { border-radius: var(--corner-min) var(--corner-img); isolation: isolate; }
+.piece__detail { border-radius: var(--corner-min) calc(var(--corner-img) * 0.6); }
+.slab { border-radius: 4% 22%; padding-left: 2.25rem; }
+.slab::after { border-radius: inherit; }
+
+.marquee, .work, .prospect, .stack, .path, .contact, .foot { border-top-right-radius: var(--corner-section); }
+/* seção clara depois de uma escura sobe por cima dela, para a curva aparecer */
+.work, .stack, .contact { position: relative; margin-top: calc(-1 * var(--corner-section)); }
+.marquee { padding-right: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   /* "none" e não uma duração mínima: uma transição, mesmo curtíssima, atrasa a medição da fonte */

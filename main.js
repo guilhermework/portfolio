@@ -74,7 +74,7 @@
   function paintChrome() {
     queued = false;
     const themed = $$('[data-theme]');
-    const under = (y) => themed.find((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    const under = (y) => themed.filter((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }).pop();
     const top = under(bar.offsetHeight / 2);
     if (top) bar.dataset.bar = top.dataset.theme;
     const middle = under(innerHeight / 2);
@@ -393,9 +393,10 @@
       };
       gsap.set(slabs[0], { x: 34, y: -34 });
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: '.stack__pin', start: 'top top', end: '+=220%', pin: true, refreshPriority: 1, scrub: 0.8, anticipatePin: 1, onUpdate: (st) => select(Math.min(2, Math.floor(st.progress * 3))) },
+        scrollTrigger: { trigger: '.stack__pin', start: 'top top', end: '+=290%', pin: true, refreshPriority: 1, scrub: 0.8, anticipatePin: 1, onUpdate: (st) => select(Math.min(layers.length - 1, Math.floor(st.progress * layers.length))) },
       });
-      slabs.forEach((s, i) => tl.fromTo(s, { z: (1 - i) * 26 }, { z: (1 - i) * 150, duration: 0.3, ease: 'power2.inOut' }, 0));
+      const middle = (slabs.length - 1) / 2; // a primeira camada fica em cima
+      slabs.forEach((s, i) => tl.fromTo(s, { z: (middle - i) * 22 }, { z: (middle - i) * 105, duration: 0.3, ease: 'power2.inOut' }, 0));
       tl.fromTo('.stack__iso', { rotationZ: -52, rotationX: 57 }, { rotationZ: -32, rotationX: 57, duration: 1, ease: 'none' }, 0);
       return () => {
         stack.classList.remove('is-pinned');
