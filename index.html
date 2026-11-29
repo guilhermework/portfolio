@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=7">
 
   <script>
     // "motion" liga os estados iniciais das animações. Sem ele a página fica estática e completa.
@@ -36,7 +36,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script defer src="portrait.js?v=2"></script>
   <script defer src="cursor.js?v=2"></script>
-  <script defer src="main.js?v=3"></script>
+  <script defer src="main.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -59,6 +59,7 @@
     <a href="#topo"><span>Início</span></a>
     <a href="#sobre"><span>Sobre</span></a>
     <a href="#projetos"><span>Projetos</span></a>
+    <a href="#mentiliza"><span>Mentiliza</span></a>
     <a href="#prospect"><span>Prospect</span></a>
     <a href="#stack"><span>Stack</span></a>
     <a href="#trajetoria"><span>Trajetória</span></a>
@@ -234,6 +235,49 @@
       </div>
     </section>
 
+    <!-- ============ MENTILIZA ============ -->
+    <section class="mz" id="mentiliza" data-theme="dark">
+      <header class="mz__head">
+        <h2>Mentiliza</h2>
+        <p data-lines>Minha assistente de inteligência artificial para Windows. Você fala ou digita, e ela responde, abre programas e organiza tarefas no computador.</p>
+      </header>
+
+      <figure class="mz__hero">
+        <img src="assets/mz-esfera.webp" srcset="assets/mz-esfera-sm.webp 800w, assets/mz-esfera.webp 1440w" sizes="92vw" width="1440" height="900" loading="lazy" alt="Modo imersivo da Mentiliza: uma esfera 3D vermelha com circuitos e anéis em órbita">
+        <figcaption>Modo imersivo: só a esfera, que reage ao estado da assistente e à voz.</figcaption>
+      </figure>
+
+      <ul class="mz__cards">
+        <li class="mz__card">
+          <div class="mz__text"><h3>Fale ou digite</h3><p>Conversa por voz ou texto em português. Dá para chamar com duas palmas, e vários pedidos na mesma frase viram uma fila de passos.</p></div>
+          <figure class="mz__screen"><img src="assets/mz-inicio.webp" srcset="assets/mz-inicio-sm.webp 800w, assets/mz-inicio.webp 1440w" sizes="(max-width: 899px) 88vw, 58vw" width="1440" height="900" loading="lazy" alt="Tela inicial da Mentiliza: esfera vermelha em 3D, saudação e caixa de mensagem"></figure>
+        </li>
+        <li class="mz__card">
+          <div class="mz__text"><h3>Tudo em um painel</h3><p>Estado do modelo que roda no computador, voz, ferramentas permitidas, memória, atividade, clima e música do Spotify.</p></div>
+          <figure class="mz__screen"><img src="assets/mz-painel.webp" srcset="assets/mz-painel-sm.webp 800w, assets/mz-painel.webp 1440w" sizes="(max-width: 899px) 88vw, 58vw" width="1440" height="900" loading="lazy" alt="Painel da Mentiliza com relógio, música, estado do modelo local, memória e atividade"></figure>
+        </li>
+        <li class="mz__card">
+          <div class="mz__text"><h3>Missões com aprovação</h3><p>Ela planeja, revisa, executa e verifica cada missão. As ações propostas esperam a sua aprovação, a menos que você ligue a autorização total, que vem desligada.</p></div>
+          <figure class="mz__screen"><img src="assets/mz-missoes.webp" srcset="assets/mz-missoes-sm.webp 800w, assets/mz-missoes.webp 1440w" sizes="(max-width: 899px) 88vw, 58vw" width="1440" height="900" loading="lazy" alt="Tela de missões da Mentiliza, com filtro por projeto e campo para descrever o objetivo"></figure>
+        </li>
+        <li class="mz__card">
+          <div class="mz__text"><h3>Prospecção de empresas</h3><p>Um pedido por voz ou chat busca negócios por cidade e segmento, inclusive os que não informam site.</p></div>
+          <figure class="mz__screen"><img src="assets/mz-prospeccao.webp" srcset="assets/mz-prospeccao-sm.webp 800w, assets/mz-prospeccao.webp 1440w" sizes="(max-width: 899px) 88vw, 58vw" width="1440" height="900" loading="lazy" alt="Tela de prospecção da Mentiliza, com a orientação para pedir uma busca por voz ou chat"></figure>
+        </li>
+      </ul>
+
+      <div class="mz__end">
+        <p data-lines>Também guarda memórias que você pode revisar e apagar, lê projetos com autorização somente de leitura, traz notícias quando pedida e abre ou fecha aplicativos.</p>
+        <dl class="piece__meta">
+          <div><dt>Categoria</dt><dd>Assistente de IA para desktop</dd></div>
+          <div><dt>Estado</dt><dd>Versão 0.5.19, em desenvolvimento</dd></div>
+          <div><dt>Tecnologias</dt><dd>Tauri, Rust, React, TypeScript, Python, WebGL, Ollama</dd></div>
+        </dl>
+        <p class="mz__links"><a class="btn" href="https://github.com/guilhermework/mentiliza-app" target="_blank" rel="noopener" data-magnetic>Ver o código</a></p>
+        <p class="mz__note">Telas geradas a partir do código do aplicativo, com estado simulado e sem dados pessoais.</p>
+      </div>
+    </section>
+
     <!-- ============ PROSPECT ============ -->
     <section class="prospect" id="prospect" data-theme="dark">
       <div class="prospect__stage">
@@ -281,8 +325,8 @@
                 <li><button type="button" data-use="HTML: no site da EVO e no Hospital São Lucas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/html5.svg)"></i>HTML</button></li>
                 <li><button type="button" data-use="CSS: no site da EVO, no Hospital São Lucas e neste portfólio."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/css3.svg)"></i>CSS</button></li>
                 <li><button type="button" data-use="JavaScript: na EVO, no Hospital São Lucas e neste portfólio."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/javascript.svg)"></i>JavaScript</button></li>
-                <li><button type="button" data-use="TypeScript: no TokArena, na loja de moda urbana, na Prospect e na API de Fórmula 1."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/typescript.svg)"></i>TypeScript</button></li>
-                <li><button type="button" data-use="React: no TokArena, na loja de moda urbana e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/react.svg)"></i>React</button></li>
+                <li><button type="button" data-use="TypeScript: no TokArena, na loja de moda urbana, na Mentiliza, na Prospect e na API de Fórmula 1."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/typescript.svg)"></i>TypeScript</button></li>
+                <li><button type="button" data-use="React: no TokArena, na loja de moda urbana, na Mentiliza e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/react.svg)"></i>React</button></li>
                 <li><button type="button" data-use="Vite: no TokArena, na loja de moda urbana e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/vite.svg)"></i>Vite</button></li>
                 <li><button type="button" data-use="Tailwind CSS: na loja de moda urbana."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/tailwindcss.svg)"></i>Tailwind CSS</button></li>
                 <li><button type="button" data-use="Three.js: no TokArena e no site da Prospect."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/threedotjs.svg)"></i>Three.js</button></li>
@@ -297,7 +341,7 @@
                 <li><button type="button" data-use="Node.js: no Hospital São Lucas, na API de Fórmula 1 e nos utilitários de terminal."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/nodedotjs.svg)"></i>Node.js</button></li>
                 <li><button type="button" data-use="Express: no Hospital São Lucas."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/express.svg)"></i>Express</button></li>
                 <li><button type="button" data-use="Fastify: na API de Fórmula 1."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fastify.svg)"></i>Fastify</button></li>
-                <li><button type="button" data-use="Python: no back-end da loja de moda urbana."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg)"></i>Python</button></li>
+                <li><button type="button" data-use="Python: no back-end da loja de moda urbana e na Mentiliza."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg)"></i>Python</button></li>
                 <li><button type="button" data-use="FastAPI: na loja de moda urbana."><i style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fastapi.svg)"></i>FastAPI</button></li>
               </ul>
               <p class="layer__use" aria-live="polite">Escolha uma tecnologia para ver onde usei.</p>
@@ -356,7 +400,7 @@
           <li data-year="2025"><time datetime="2025-11">Novembro e dezembro de 2025</time><h3>Sites de estudo</h3><p>Páginas em HTML, CSS e JavaScript, e um projeto feito em colaboração.</p></li>
           <li data-year="2026"><time datetime="2026-03">Março de 2026</time><h3>Bootcamp na DIO</h3><p>Inteligência artificial generativa, copilotos de código e os primeiros passos em Node.js.</p></li>
           <li data-year="2026"><time datetime="2026-04">Abril de 2026</time><h3>Node.js e TypeScript</h3><p>API de Fórmula 1, carrinho de compras, simulador de corridas e utilitários de e-commerce.</p></li>
-          <li data-year="2026"><time datetime="2026-09">Setembro e outubro de 2026</time><h3>Sistemas web</h3><p>Uma loja virtual com React, FastAPI e MongoDB, e um cadastro de alunos ligado a uma API.</p></li>
+          <li data-year="2026"><time datetime="2026-09">Setembro e outubro de 2026</time><h3>Sistemas web</h3><p>Uma loja virtual com React, FastAPI e MongoDB, um cadastro de alunos ligado a uma API e o começo da Mentiliza, minha assistente de IA.</p></li>
           <li data-year="2026"><time datetime="2026-11">Novembro de 2026</time><h3>Quatro projetos em um mês</h3><p>Hospital São Lucas, TokArena, o site da EVO e o site da Prospect.</p></li>
         </ol>
       </div>
