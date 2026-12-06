@@ -38,6 +38,8 @@ window.I18N = (() => {
     'Código com direção de arte.': ['Code with art direction.', 'Código con dirección de arte.', 'Du code avec direction artistique.'],
     'Desenvolvedor full stack em formação. Faço sites, sistemas e experiências digitais, e toco a Prospect.': ['Full stack developer in training. I build websites, systems and digital experiences, and I run Prospect.', 'Desarrollador full stack en formación. Hago sitios, sistemas y experiencias digitales, y dirijo Prospect.', 'Développeur full stack en formation. Je crée des sites, des systèmes et des expériences numériques, et je dirige Prospect.'],
     'Valparaíso de Goiás, Brasil': ['Valparaíso de Goiás, Brazil', 'Valparaíso de Goiás, Brasil', 'Valparaíso de Goiás, Brésil'],
+    'Novo': ['New', 'Nuevo', 'Nouveau'],
+    'Mentiliza, minha assistente de IA': ['Mentiliza, my AI assistant', 'Mentiliza, mi asistente de IA', 'Mentiliza, mon assistante IA'],
     'Ver projetos': ['See my work', 'Ver proyectos', 'Voir les projets'],
     'Falar comigo': ['Talk to me', 'Hablar conmigo', 'Me contacter'],
     'Role': ['Scroll', 'Desliza', 'Défiler'],

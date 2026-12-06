@@ -139,5 +139,18 @@ window.UI = (() => {
     dialog.addEventListener('close', () => lock(false));
   }
 
-  return { viewer, slideTabs, hoverButtons, spotlight, languages, rollText };
+  /* ---------- etapas do processo: cada uma se marca como feita ao passar ---------- */
+  function stepper(selector) {
+    const steps = $$(selector);
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const line = innerHeight * 0.6;
+      steps.forEach((step) => step.classList.toggle('is-done', step.getBoundingClientRect().top < line));
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  return { stepper, viewer, slideTabs, hoverButtons, spotlight, languages, rollText };
 })();

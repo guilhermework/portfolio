@@ -253,7 +253,7 @@
       .from('.masthead .elastic__line > span', { yPercent: 108, duration: 0.9, stagger: 0.035 }, at(0.35))
       .fromTo('.portrait', { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.14 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.15, clearProps: 'clipPath', transformOrigin: '50% 100%' }, at(0.5))
       .from('.hero__headline .split-line, .hero__headline.is-whole', { yPercent: 110, duration: 0.9, stagger: 0.09 }, at(0.65))
-      .from('.hero__aside > p', { y: 18, autoAlpha: 0, duration: 0.7, stagger: 0.12 }, at(0.95))
+      .from('.hero__aside > *', { y: 18, autoAlpha: 0, duration: 0.7, stagger: 0.12 }, at(0.95))
       .from('.hero__actions > *', { y: 22, autoAlpha: 0, duration: 0.7, stagger: 0.08, clearProps: 'opacity,visibility' }, at(1.05))
       .from('.hero__scroll, .hero__hint', { autoAlpha: 0, duration: 0.6 }, at(1.3))
       .add(() => masthead.wave(), at(1.25))
@@ -529,7 +529,9 @@
   window.UI.spotlight('.mz__card, .timeline li, .process__list li');
   window.UI.languages($('.lang'), () => currentSection);
   placePill = window.UI.slideTabs($('.bar__nav'));
-  window.Portrait?.init($('.portrait'), { animate });
+  const portrait = window.Portrait?.init($('.portrait'), { animate });
+  window.Spider?.init({ portrait, animate });
+  window.UI.stepper('.process__list li');
 
   const fontsReady = Promise.race([
     Promise.all([document.fonts.load('800 100px Anybody'), document.fonts.load('400 16px "Hanken Grotesk"'), document.fonts.load('italic 400 24px "Instrument Serif"')]).then(() => document.fonts.ready),
