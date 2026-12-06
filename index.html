@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=17">
 
   <script>
     // "motion" liga os estados iniciais das animações. Sem ele a página fica estática e completa.
@@ -42,13 +42,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script defer src="i18n.js?v=3"></script>
-  <script defer src="ui.js?v=6"></script>
-  <script defer src="portrait.js?v=3"></script>
+  <script defer src="i18n.js?v=5"></script>
+  <script defer src="ui.js?v=7"></script>
+  <script defer src="portrait.js?v=6"></script>
   <script defer src="intro.js?v=3"></script>
   <script defer src="fx.js?v=1"></script>
+  <script defer src="spider.js?v=3"></script>
   <script defer src="cursor.js?v=4"></script>
-  <script defer src="main.js?v=9"></script>
+  <script defer src="main.js?v=11"></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -58,7 +59,7 @@
   </div>
 
   <header class="bar" data-bar="light">
-    <a class="bar__brand" href="#topo">Guilherme Duarte</a>
+    <a class="bar__brand" href="#topo"><span class="avatar" aria-hidden="true"><img src="assets/avatar.webp" width="128" height="128" alt=""><i></i></span>Guilherme Duarte</a>
     <button class="bar__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="bar__nav" id="menu" aria-label="Principal">
       <span class="bar__pill" aria-hidden="true"></span>
@@ -108,13 +109,14 @@
       <p class="hero__headline">Código com direção de arte.</p>
 
       <div class="hero__aside">
+        <a class="pill" href="#mentiliza"><span class="pill__tag">Novo</span><span class="pill__text">Mentiliza, minha assistente de IA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></a>
         <p>Desenvolvedor full stack em formação. Faço sites, sistemas e experiências digitais, e toco a Prospect.</p>
         <p class="hero__place">Valparaíso de Goiás, Brasil</p>
         <p class="hero__status" data-availability hidden></p>
       </div>
 
       <div class="hero__actions">
-        <a class="btn" href="#projetos" data-magnetic>Ver projetos</a>
+        <a class="web-btn" href="#projetos" data-magnetic><span class="web-btn__label">Ver projetos</span></a>
         <a class="link" href="#contato">Falar comigo</a>
       </div>
 
@@ -163,10 +165,10 @@
       <div class="process">
         <h3 data-lines>Como eu conduzo um projeto</h3>
         <ol class="process__list">
-          <li><span aria-hidden="true">1</span><strong>Entender</strong><p>O negócio, os objetivos, o público e os desafios.</p></li>
-          <li><span aria-hidden="true">2</span><strong>Definir</strong><p>A direção, a estrutura, o design e a experiência.</p></li>
-          <li><span aria-hidden="true">3</span><strong>Construir</strong><p>Desenvolver, testar, refinar e implementar a solução.</p></li>
-          <li><span aria-hidden="true">4</span><strong>Lançar</strong><p>Entregar e preparar o projeto para crescer.</p></li>
+          <li><span class="step" aria-hidden="true"><b>1</b><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><strong>Entender</strong><p>O negócio, os objetivos, o público e os desafios.</p></li>
+          <li><span class="step" aria-hidden="true"><b>2</b><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><strong>Definir</strong><p>A direção, a estrutura, o design e a experiência.</p></li>
+          <li><span class="step" aria-hidden="true"><b>3</b><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><strong>Construir</strong><p>Desenvolver, testar, refinar e implementar a solução.</p></li>
+          <li><span class="step" aria-hidden="true"><b>4</b><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><strong>Lançar</strong><p>Entregar e preparar o projeto para crescer.</p></li>
         </ol>
       </div>
     </section>

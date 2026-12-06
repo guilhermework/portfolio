@@ -10,7 +10,8 @@ Desenvolvedor full stack em formação e criador da Prospect, em Valparaíso de 
 
 - **Abertura** em três atos: "olá" em várias línguas, o nome se montando e a travessia pela letra "I".
 - **Quatro idiomas:** português, inglês, espanhol e francês. O site segue o idioma do navegador e aceita `?lang=pt`, `?lang=en`, `?lang=es` ou `?lang=fr`.
-- **Retrato com identidade secreta:** passe o mouse ou toque na foto.
+- **Retrato com identidade secreta:** o mouse revela a outra foto como um líquido, só por onde passa; no toque, a foto inteira troca.
+- **Botão de teia:** chegue perto do "Ver projetos" e ele dispara fios no ponteiro; afaste e eles arrebentam.
 - **Projetos:** TokArena, Loja de Moda Urbana, EVO Obras & Reformas, Hospital São Lucas e outros códigos.
 - **Mentiliza,** minha assistente de IA, com as telas da interface.
 - **Prospect,** a minha empresa.
@@ -51,10 +52,11 @@ O GitHub Pages publica a raiz do branch `main`: basta fazer commit e push. Depoi
 | Menu, botões, foco de luz, idiomas e janela dos certificados | `ui.js` |
 | Títulos, inclinação, seda, selo, curvas e nome no rodapé | `fx.js` |
 | Cursor e botões magnéticos | `cursor.js` |
+| Botão de teia do "Ver projetos" | `spider.js` |
 | Animações de rolagem | `main.js` |
 
 Com "reduzir movimento" ligado no sistema, ou se as bibliotecas não carregarem, o site aparece parado e completo.
 
 ## Créditos
 
-Os padrões de interface vêm de componentes da comunidade [21st.dev](https://21st.dev/), recriados em JavaScript puro: Greeting Preloader (de odysseyui), Slide Tabs, Interactive Hover Button e Spotlight Card.
+Os padrões de interface vêm de componentes da comunidade [21st.dev](https://21st.dev/), recriados em JavaScript puro: Greeting Preloader (de odysseyui), Slide Tabs, Interactive Hover Button, e Spotlight Card. O botão de teia recria a ideia do [Spider Button](https://www.originkit.dev/components/spider-button) da Originkit. O avatar, o selo de novidade e as etapas seguem o estilo do [Origin UI](https://originui.com/) (Avatar, Hero Pill e Stepper).
